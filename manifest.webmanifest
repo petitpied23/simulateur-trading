@@ -1,0 +1,32 @@
+{
+  "name": "Simulateur trading",
+  "short_name": "Simu trading",
+  "description": "Entraînement au trading (or, forex, indices, crypto, pétrole) : replay, outil position, règles de ton modèle, journal et stats",
+  "lang": "fr",
+  "start_url": "./#train",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#131722",
+  "theme_color": "#131722",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
