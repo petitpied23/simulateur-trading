@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#131722">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,7 +21,8 @@
 :root[data-theme=light]{color-scheme:light;--bg:#ffffff;--pn:#ffffff;--pn2:#f0f3fa;--ln:#e0e3eb;--ln2:#d1d4dc;--ink:#131722;--ink2:#434651;--mu:#787b86;--grid:#f3f5f9;--hov:#f0f3fa;--soft:#e3effd;--sh:0 8px 24px rgba(19,23,34,.14)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html,body{height:100%}
+html,body{height:100%;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,input,select,textarea,label,[role=switch]{touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Trebuchet MS",Roboto,Ubuntu,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
@@ -103,6 +104,7 @@ main{flex:1;min-width:0;display:flex;flex-direction:column}
 .tbt[aria-pressed=true]{color:var(--bl);background:var(--soft)}
 .ctb .stt{margin-left:auto;display:flex;gap:12px;font-size:12px;color:var(--mu);white-space:nowrap;padding-right:4px}
 .ctb .stt b{color:var(--ink);font-weight:600}
+.chart,.ech{-webkit-touch-callout:none}
 .chart{position:relative;height:clamp(330px,54vh,600px);background:var(--bg);touch-action:none;user-select:none;-webkit-user-select:none}
 @media(min-width:1000px){.chart{flex:1;height:auto;min-height:360px}}
 .chart canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -188,7 +190,12 @@ main{flex:1;min-width:0;display:flex;flex-direction:column}
 .of .in{display:flex;align-items:center;border:1px solid var(--ln);border-radius:6px;height:40px;padding:0 10px;background:var(--bg)}
 .of.act .in{border-color:var(--bl);box-shadow:0 0 0 2px var(--soft)}
 .of input{width:100%;font-size:16px;font-variant-numeric:tabular-nums}
-.of .in button{color:var(--mu);font-size:18px;width:28px;height:30px}
+.of .in{padding:0 4px}
+.of .in button{color:var(--mu);font-size:18px;min-width:34px;height:34px;border-radius:6px;flex:none}
+.of .in button:hover{background:var(--hov);color:var(--ink)}
+.of .in .stp{font-size:20px;color:var(--ink2)}
+.of .in .add{font-size:13px;font-weight:700;color:var(--bl);padding:0 8px}
+.of input{text-align:center;padding:0 2px}
 .of em{grid-column:2;font-style:normal;font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums;min-height:16px}
 .of[data-k=sl] em{color:var(--dn)}.of[data-k=t1] em,.of[data-k=t2] em{color:var(--up)}
 .of.dis{opacity:.5}
@@ -243,10 +250,10 @@ main{flex:1;min-width:0;display:flex;flex-direction:column}
       </div>
       <div class="ord" id="ord" hidden>
         <div class="otabs" id="otabs"><button data-ot="market" aria-pressed="true">Marché</button><button data-ot="limit" aria-pressed="false">Limite</button><button data-ot="stop" aria-pressed="false">Stop</button></div>
-        <label class="of" data-k="e"><span>Prix</span><div class="in"><input id="i_e" inputmode="decimal" autocomplete="off"></div><em id="d_e"></em></label>
-        <label class="of" data-k="sl"><span>Stop loss</span><div class="in"><input id="i_sl" inputmode="decimal" autocomplete="off"></div><em id="d_sl"></em></label>
-        <label class="of" data-k="t1"><span>Take profit 1</span><div class="in"><input id="i_t1" inputmode="decimal" autocomplete="off"></div><em id="d_t1"></em></label>
-        <label class="of" data-k="t2"><span>Take profit 2 <i>option</i></span><div class="in"><input id="i_t2" inputmode="decimal" autocomplete="off" placeholder="—"><button type="button" id="x_t2" aria-label="Retirer le TP2" hidden>×</button></div><em id="d_t2"></em></label>
+        <label class="of" data-k="e"><span>Prix</span><div class="in"><button type="button" class="stp" data-stp="-" data-k="e" aria-label="Moins">−</button><input id="i_e" inputmode="decimal" autocomplete="off"><button type="button" class="stp" data-stp="+" data-k="e" aria-label="Plus">+</button></div><em id="d_e"></em></label>
+        <label class="of" data-k="sl"><span>Stop loss</span><div class="in"><button type="button" class="stp" data-stp="-" data-k="sl" aria-label="Moins">−</button><input id="i_sl" inputmode="decimal" autocomplete="off"><button type="button" class="stp" data-stp="+" data-k="sl" aria-label="Plus">+</button></div><em id="d_sl"></em></label>
+        <label class="of" data-k="t1"><span>Take profit 1</span><div class="in"><button type="button" class="stp" data-stp="-" data-k="t1" aria-label="Moins">−</button><input id="i_t1" inputmode="decimal" autocomplete="off"><button type="button" class="stp" data-stp="+" data-k="t1" aria-label="Plus">+</button></div><em id="d_t1"></em></label>
+        <label class="of" data-k="t2"><span>Take profit 2 <i>option</i></span><div class="in"><button type="button" class="stp" data-stp="-" data-k="t2" aria-label="Moins">−</button><input id="i_t2" inputmode="decimal" autocomplete="off" placeholder="—"><button type="button" class="stp" data-stp="+" data-k="t2" aria-label="Plus">+</button><button type="button" id="x_t2" aria-label="Retirer le TP2" hidden>×</button><button type="button" id="a_t2" class="add" hidden>+ TP2</button></div><em id="d_t2"></em></label>
         <div class="rk">
           <label class="of"><span>Risque %</span><div class="in"><input id="i_risk" inputmode="decimal" autocomplete="off"></div><em id="d_risk"></em></label>
           <label class="of"><span>Lots</span><div class="in"><input id="i_lots" inputmode="decimal" autocomplete="off"></div><em id="d_lots"></em></label>
@@ -256,7 +263,7 @@ main{flex:1;min-width:0;display:flex;flex-direction:column}
         <button class="place" id="bPlace" disabled>Placer l'ordre</button>
       </div>
       <div class="alt"><button id="bNone">Pas de trade</button><button id="bSkip">Passer ›</button></div>
-      <p class="hintc" id="hintc">Choisis Vendre ou Acheter : l'outil position apparaît sur le graphique. Glisse la zone verte / rouge ou l'entrée, ou touche un champ puis le graphique.</p>
+      <p class="hintc" id="hintc">Choisis Vendre ou Acheter : l'outil position apparaît sur le graphique. Glisse chaque étiquette (Entrée, SL, TP1, TP2) : elle bouge seule. Glisse le cadre pour tout déplacer. Tu peux aussi taper les prix ou utiliser − / +. Appui long sur le graphique : croix prix / temps, puis glisse pour mesurer.</p>
     </div>
     <div class="pos" id="pos" hidden></div>
     <div class="res" id="res" hidden aria-live="polite"></div>
@@ -432,7 +439,7 @@ const DEF = {
   rConf: true, confFvg: true, confOb1: true, confOb15: true, confProf: true, profTol: 1,
   rRsi: true, rsiType: 'rsi', rsiN: 14, rsiHi: 80, rsiLo: 20,
   rSl: true, slMin: 3, slMax: 15,
-  rTp1: true, tp1MinR: 1, tp1Liq: true, liqTol: 3,
+  rTp1: true, tp1MinR: 1, tp1Liq: true, liqTol: 3, rTp2: true,
   rRatio: true, rrMin: 1.5, rrMax: 6,
   rNews: true,
   tp1Part: 50, be: true,
@@ -596,7 +603,7 @@ function tOte() { /* achat ; la vente par miroir */
     why: pair(`Balayage du plus bas, puis impulsion haussière qui laisse un FVG. Le recul revient dans l'OTE (${oteTxt()}), là où se trouve ce FVG : achat dans la confluence, SL sous le creux balayé, TP1 juste sous le plus haut (la liquidité), TP2 au-delà.`,
       `Balayage du plus haut, puis impulsion baissière qui laisse un FVG. Le rebond revient dans l'OTE (${oteTxt()}), là où se trouve ce FVG : vente dans la confluence, SL au-dessus du sommet balayé, TP1 juste au-dessus du plus bas (la liquidité), TP2 au-delà.`),
     out: ok ? pair("Le recul s'est arrêté dans le FVG de l'OTE, puis les acheteurs ont cassé le plus haut.", "Le rebond s'est arrêté dans le FVG de l'OTE, puis les vendeurs ont cassé le plus bas.")
-      : pair("Cette fois, la confluence n'a pas tenu : le prix a cassé le creux. Ça arrive, et c'est exactement le rôle du SL.", "Cette fois, la confluence n'a pas tenu : le prix a cassé le sommet. Ça arrive, et c'est exactement le rôle du SL.")
+      : pair("Cette fois, la confluence n'a pas tenu : le prix a cassé le creux et le trade du setup aurait été stoppé. Ça arrive : c'est le rôle du SL.", "Cette fois, la confluence n'a pas tenu : le prix a cassé le sommet et le trade du setup aurait été stoppé. Ça arrive : c'est le rôle du SL.")
   };
 }
 function tSweep() { /* vente ; l'achat par miroir */
@@ -622,7 +629,7 @@ function tSweep() { /* vente ; l'achat par miroir */
     why: pair("Le prix a enfoncé le plus bas de séance (là où dorment les stops), puis il a clôturé nettement au-dessus en laissant un order block de demande : chasse aux stops. Achat sur le retour dans l'OB, SL sous la mèche, TP1 vers le POC ou le haut de la zone de valeur, TP2 juste sous le plus haut de séance.",
       "Le prix a dépassé le plus haut de séance (là où dorment les stops), puis il a clôturé nettement en dessous en laissant un order block d'offre : chasse aux stops. Vente sur le retour dans l'OB, SL au-dessus de la mèche, TP1 vers le POC ou le bas de la zone de valeur, TP2 juste au-dessus du plus bas de séance."),
     out: ok ? pair("Faux départ confirmé : retest de l'OB, puis le prix est remonté jusqu'au plus haut de séance, et au-delà.", "Faux départ confirmé : retest de l'OB, puis le prix est redescendu jusqu'au plus bas de séance, et au-delà.")
-      : pair("Cette fois, la cassure était vraie : le prix est reparti sous la mèche. Ton SL limite la casse.", "Cette fois, la cassure était vraie : le prix est reparti au-dessus de la mèche. Ton SL limite la casse.")
+      : pair("Cette fois, la cassure était vraie : le prix est reparti sous la mèche et le trade du setup aurait été stoppé.", "Cette fois, la cassure était vraie : le prix est reparti au-dessus de la mèche et le trade du setup aurait été stoppé.")
   };
 }
 function tVah() { /* achat sur retest de la VAH ; la vente (VAL) par miroir */
@@ -645,7 +652,7 @@ function tVah() { /* achat sur retest de la VAH ; la vente (VAL) par miroir */
     why: pair("Le prix est sorti de la zone de valeur par le haut, a tenu au-dessus, puis revient tester la VAH par-dessus : le marché accepte des prix plus hauts. Achat sur le retest de la VAH, SL sous la VAH (un retour dans la zone de valeur invalide l'idée), TP1 sous le plus haut de la cassure.",
       "Le prix est sorti de la zone de valeur par le bas, a tenu en dessous, puis revient tester la VAL par-dessous : le marché accepte des prix plus bas. Vente sur le retest de la VAL, SL au-dessus de la VAL (un retour dans la zone de valeur invalide l'idée), TP1 au-dessus du plus bas de la cassure."),
     out: ok ? pair("Le retest a tenu : la VAH est devenue un support et les acheteurs ont relancé.", "Le retest a tenu : la VAL est devenue une résistance et les vendeurs ont relancé.")
-      : pair("Le prix est retombé dans la zone de valeur, direction le POC : l'idée était invalidée et le SL a fait son travail.", "Le prix est remonté dans la zone de valeur, direction le POC : l'idée était invalidée et le SL a fait son travail.")
+      : pair("Le prix est retombé dans la zone de valeur, direction le POC : l'idée était invalidée et le trade du setup aurait été stoppé.", "Le prix est remonté dans la zone de valeur, direction le POC : l'idée était invalidée et le trade du setup aurait été stoppé.")
   };
 }
 function tFvg() { /* tendance haussière, achat dans le FVG ; la vente par miroir */
@@ -674,7 +681,7 @@ function tFvg() { /* tendance haussière, achat dans le FVG ; la vente par miroi
     why: pair("Tendance haussière nette : chaque recul est peu profond. La dernière impulsion a laissé un FVG vers 50 % : c'est la zone d'entrée, l'OTE risque de ne jamais être touchée. SL sous le FVG (s'il est comblé, l'idée tombe), TP1 sous le plus haut, TP2 au-delà.",
       "Tendance baissière nette : chaque rebond est peu profond. La dernière impulsion a laissé un FVG vers 50 % : c'est la zone d'entrée, l'OTE risque de ne jamais être touchée. SL au-dessus du FVG (s'il est comblé, l'idée tombe), TP1 au-dessus du plus bas, TP2 au-delà."),
     out: ok ? pair("Le prix a rebondi dans le FVG, sans aller jusqu'à l'OTE, et la tendance a repris.", "Le prix a buté dans le FVG, sans aller jusqu'à l'OTE, et la tendance a repris.")
-      : pair("Le FVG a été comblé : la tendance a cassé, le SL coupe la perte.", "Le FVG a été comblé : la tendance a cassé, le SL coupe la perte.")
+      : pair("Le FVG a été comblé : la tendance a cassé et le trade du setup aurait été stoppé.", "Le FVG a été comblé : la tendance a cassé et le trade du setup aurait été stoppé.")
   };
 }
 function tOb() { /* retour sur un OB de demande ; l'offre par miroir */
@@ -701,7 +708,7 @@ function tOb() { /* retour sur un OB de demande ; l'offre par miroir */
     why: pair("Une impulsion haussière violente est partie d'un order block de demande (la dernière bougie rouge avant le départ). Le prix revient dessus : achat dans l'OB, SL sous son bas, TP1 à mi-chemin du plus haut, TP2 sous le plus haut.",
       "Une impulsion baissière violente est partie d'un order block d'offre (la dernière bougie verte avant le départ). Le prix revient dessus : vente dans l'OB, SL au-dessus de son haut, TP1 à mi-chemin du plus bas, TP2 au-dessus du plus bas."),
     out: ok ? pair("Les acheteurs ont défendu l'order block, et le prix est remonté vers le plus haut.", "Les vendeurs ont défendu l'order block, et le prix est redescendu vers le plus bas.")
-      : pair("L'order block a cédé : le prix l'a traversé, le SL limite la perte.", "L'order block a cédé : le prix l'a traversé, le SL limite la perte.")
+      : pair("L'order block a cédé : le prix l'a traversé et le trade du setup aurait été stoppé.", "L'order block a cédé : le prix l'a traversé et le trade du setup aurait été stoppé.")
   };
 }
 function tChase() { /* mouvement vertical : pas de trade */
@@ -885,12 +892,12 @@ function buildReal(ds, di, set, gpIn) {
 function realIdeal(sc, cs, ind, d, set) {
   setGen(sc.gp);
   const s = d === 'long' ? 1 : -1, O = oteFor(cs, d), cap = Math.max(1.2, sc.gp.rrMax - 0.5), K = sc.k || 1, SPd = sc.gp.slPad * K;
-  if (!O) { const w = cs.slice(-40), sw = s === 1 ? loOf(w) : hiOf(w), lq = s === 1 ? hiOf(w) : loOf(w); return { dir: d, zone: null, swing: sw, liq: lq, sl: sw - s * SPd, tp1: lq - s * K, tp2: lq + s * 0.25 * Math.abs(lq - sw), conf: [], swn: s === 1 ? 'du dernier creux' : 'du dernier sommet' } }
+  if (!O) { const w = cs.slice(-40), sw = s === 1 ? loOf(w) : hiOf(w), lq = s === 1 ? hiOf(w) : loOf(w); return { gen: true, dir: d, zone: null, swing: sw, liq: lq, sl: sw - s * SPd, tp1: lq - s * K, tp2: lq + s * 0.25 * Math.abs(lq - sw), conf: [], swn: s === 1 ? 'du dernier creux' : 'du dernier sommet' } }
   const zl = Math.min(...O.zone), zh = Math.max(...O.zone);
   const conf = zonesFor(sc, ind, d, set).filter(z => z.hi >= zl && z.lo <= zh).map(z => ({ lo: Math.max(z.lo, zl), hi: Math.min(z.hi, zh), a: z.a }));
   const sl = O.swing - s * SPd, tp1 = O.liq - s * K, em = conf.length ? (conf[0].lo + conf[0].hi) / 2 : (zl + zh) / 2, rk = Math.abs(em - sl);
   let tp2 = O.liq + s * 0.27 * O.r; if (s * (tp2 - em) / rk > cap) tp2 = em + s * cap * rk;
-  return { dir: d, zone: [zl, zh], swing: O.swing, liq: O.liq, sl, tp1, tp2, conf, zname: 'la zone OTE', swn: s === 1 ? "du creux de l'impulsion" : "du sommet de l'impulsion" };
+  return { gen: true, dir: d, zone: [zl, zh], swing: O.swing, liq: O.liq, sl, tp1, tp2, conf, zname: 'la zone OTE', swn: s === 1 ? "du creux de l'impulsion" : "du sommet de l'impulsion" };
 }
 
 /* ---------- notation ---------- */
@@ -914,17 +921,33 @@ function grade(sc, u, set, j, ind) {
     const w = ld === 'long' ? 'haussière' : 'baissière';
     add('ctx', u.dir === ld ? 'ok' : 'wa', u.dir === ld ? `Dans le sens de la dernière impulsion ${w}.` : `Contre la dernière impulsion ${w} : setup moins fiable.`);
   } else {
-    if (I.dir === 'none') { add('dec', u.dir === 'none' ? 'ok' : 'ko', (u.dir === 'none' ? 'Bien vu, pas de trade. ' : "Il fallait s'abstenir. ") + sc.whyT); return { it, pts, max } }
-    if (u.dir === 'none') { add('dec', 'ko', 'Setup valable manqué. ' + sc.whyT); return { it, pts, max } }
-    if (u.dir !== I.dir) { add('dir', 'ko', 'Le setup était ' + (I.dir === 'long' ? "à l'achat. " : 'à la vente. ') + sc.whyT); return { it, pts, max } }
-    add('dir', 'ok', (I.dir === 'long' ? 'Achat' : 'Vente') + ", c'est bien le sens du setup. " + sc.whyT);
+    const nH = sc.hist.length, cs = sc.hist.slice(0, j), Ii = sc.ideal, dW = d => d === 'long' ? "à l'achat" : 'à la vente', nm = u.dir === 'long' ? 'achat' : 'vente';
+    const early = j < nH - 2, ahead = nH - j;
+    const inIdeal = Ii.dir !== 'none' && u.dir === Ii.dir && u.e >= Ii.zone[0] - set.tolE * K && u.e <= Ii.zone[1] + set.tolE * K;
+    const struct = () => realIdeal(sc, cs, ind, u.dir, set);
+    if (early && !inIdeal) {
+      const intro = `Décision prise ${ahead} bougie${ahead > 1 ? 's' : ''} avant le point prévu : le setup « ${sc.name} » n'était pas encore formé.`;
+      if (u.dir === 'none') { add('dec', Ii.dir === 'none' ? 'ok' : 'wa', Ii.dir === 'none' ? `${intro} Ce scénario n'avait pas de setup : bien vu.` : `${intro} Il arrivait juste après (${dW(Ii.dir)}) : patiente jusqu'au point de décision.`); return { it, pts, max } }
+      const ld = legDir(cs), w = ld === 'long' ? 'haussière' : 'baissière'; I = struct();
+      add('ctx', u.dir === ld ? 'ok' : 'wa', `${intro} Analyse de ton ${nm} sur la structure du moment : ${u.dir === ld ? `dans le sens de la dernière impulsion ${w}.` : `contre la dernière impulsion ${w}, setup moins fiable.`}`);
+    } else if (Ii.dir === 'none') {
+      if (u.dir === 'none') { add('dec', 'ok', 'Bien vu, pas de trade. ' + sc.whyT); return { it, pts, max } }
+      add('dec', 'ko', "Il fallait s'abstenir. " + sc.whyT + ` Ci-dessous, l'analyse de ton ${nm} quand même.`); I = struct();
+    } else if (u.dir === 'none') { add('dec', 'ko', 'Setup valable manqué. ' + sc.whyT); return { it, pts, max } }
+    else if (u.dir !== Ii.dir) { add('dir', 'ko', `Le setup prévu était ${dW(Ii.dir)}. ${sc.whyT} Ci-dessous, l'analyse de ton ${nm} sur la structure du marché.`); I = struct() }
+    else add('dir', 'ok', (Ii.dir === 'long' ? 'Achat' : 'Vente') + ", c'est bien le sens du setup. " + sc.whyT);
   }
   const s = u.dir === 'long' ? 1 : -1, swn = I.swn || (s === 1 ? 'du creux' : 'du sommet');
   if (I.zone) {
     const [zl, zh] = I.zone, inZ = u.e >= zl - set.tolE * K && u.e <= zh + set.tolE * K, zn = I.zname || 'la zone OTE';
-    if (inZ) add('ent', 'ok', `Dans ${zn} (${fmt(zl)} – ${fmt(zh)}).`);
-    else if (I.alt && u.e >= Math.min(...I.alt) - set.tolE * K && u.e <= Math.max(...I.alt) + set.tolE * K) add('ent', 'wa', `${I.altMsg} (zone idéale ${fmt(zl)} – ${fmt(zh)}).`);
-    else add('ent', 'ko', ((s === 1 ? u.e > zh : u.e < zl) ? 'Prix moins bon que la zone' : 'Trop loin : tu risques de ne jamais être servi') + ` (zone idéale : ${zn}, ${fmt(zl)} – ${fmt(zh)}).`);
+    if (inZ) add('ent', 'ok', I.gen ? `Dans l'OTE de la dernière impulsion (${fmt(zl)} – ${fmt(zh)}).` : `Dans ${zn} (${fmt(zl)} – ${fmt(zh)}).`);
+    else if (I.alt && u.e >= Math.min(...I.alt) - set.tolE * K && u.e <= Math.max(...I.alt) + set.tolE * K) add('ent', 'wa', `${I.altMsg} (zone du setup ${fmt(zl)} – ${fmt(zh)}).`);
+    else {
+      const G = I.gen ? null : realIdeal(sc, sc.hist.slice(0, j), ind, u.dir, set), tol = set.tolE * K;
+      const other = G && G.zone && u.e >= G.zone[0] - tol && u.e <= G.zone[1] + tol ? zonesFor(sc, ind, u.dir, set).find(z => u.e >= z.lo - 0.3 * K && u.e <= z.hi + 0.3 * K) : null;
+      if (other) add('ent', 'wa', `Entrée dans ${other.a} (${fmt(other.lo)} – ${fmt(other.hi)}), dans l'OTE de la dernière impulsion : défendable, mais la zone du setup était ${zn} (${fmt(zl)} – ${fmt(zh)}).`);
+      else add('ent', 'ko', ((s === 1 ? u.e > zh : u.e < zl) ? 'Prix moins bon que la zone' : 'Trop loin : tu risques de ne jamais être servi') + (I.gen ? ` (OTE de la dernière impulsion : ${fmt(zl)} – ${fmt(zh)}).` : ` (zone du setup : ${zn}, ${fmt(zl)} – ${fmt(zh)}).`));
+    }
     if (set.rConf) {
       const cz = zonesFor(sc, ind, u.dir, set).filter(z => z.hi >= zl && z.lo <= zh);
       if (inZ && cz.length) {
@@ -952,11 +975,17 @@ function grade(sc, u, set, j, ind) {
   else if (s * (u.t1 - u.e) <= 0) add('tp1', 'ko', 'Ton TP1 est du mauvais côté.');
   else if (set.rTp1) {
     const r1 = s * (u.t1 - u.e) / risk;
-    if (set.tp1Liq && s * (u.t1 - I.liq) > set.liqTol * K) add('tp1', 'wa', `Derrière la liquidité (${fmt(I.liq)}) : prends ta première partie avant. TP1 idéal vers ${fmt(I.tp1)}.`);
-    else if (r1 < set.tp1MinR) add('tp1', 'wa', `Seulement ${f1(r1)} R : trop proche pour le risque pris. TP1 idéal vers ${fmt(I.tp1)}.`);
+    if (set.tp1Liq && s * (u.t1 - I.liq) > set.liqTol * K) add('tp1', 'wa', `Derrière la liquidité (${fmt(I.liq)}) : prends ta première partie avant. TP1 conseillé vers ${fmt(I.tp1)}.`);
+    else if (r1 < set.tp1MinR) add('tp1', 'wa', `Seulement ${f1(r1)} R : trop proche pour le risque pris. TP1 conseillé vers ${fmt(I.tp1)}.`);
     else add('tp1', 'ok', `${fR(r1)}${set.tp1Liq ? ', et avant la liquidité' : ''}.`);
   }
   if (u.t2 > 0 && s * (u.t2 - u.e) <= 0) add('tp2', 'ko', 'Ton TP2 est du mauvais côté.');
+  else if (u.t2 > 0 && set.rTp2 && risk > 0) {
+    const r2 = s * (u.t2 - u.e) / risk, capped = I.tp2 && s * (I.tp2 - I.liq) < 0, target = capped ? I.tp2 : I.liq;
+    if (u.t1 > 0 && s * (u.t2 - u.t1) <= 0) add('tp2', 'ko', 'Ton TP2 doit être au-delà du TP1.');
+    else if (s * (u.t2 - target) < -set.liqTol * K) add('tp2', 'wa', `${fR(r2)}, mais avant ${capped ? "l'objectif conseillé" : `la liquidité (${fmt(I.liq)})`} : ton TP2 coupe avant la cible naturelle du mouvement. TP2 conseillé vers ${fmt(I.tp2)}.`);
+    else add('tp2', 'ok', capped ? `${fR(r2)} : la liquidité (${fmt(I.liq)}) est trop loin pour ton ratio max, ton TP2 vise le plus loin raisonnable.` : `${fR(r2)}, au-delà de la liquidité (${fmt(I.liq)}) : c'est là que vise le mouvement.`);
+  }
   const tf = u.t2 > 0 && s * (u.t2 - u.e) > 0 ? u.t2 : u.t1;
   if (set.rRatio && tf > 0 && s * (tf - u.e) > 0 && risk > 0) {
     const rr = s * (tf - u.e) / risk;
@@ -1018,6 +1047,16 @@ function stepPos(P, k, i) {
 }
 function moveBE(P, i) { if (P.done || P.fi < -1 || s0(P)) return false; P.stop = P.e; P.mg.push({ a: 'be', i }); return true }
 const s0 = P => Math.abs(P.stop - P.e) < 1e-9;
+/* Modification d'un niveau pendant le replay (SL, TP1, TP2, ou entrée tant que l'ordre attend). last = dernier cours connu. */
+function modPos(P, i, k, p, last) {
+  if (P.done || P.bad || !(p > 0)) return false; const pend = P.fi < -1;
+  if (k === 'sl') { P.stop = p; if (pend) { P.sl = p; P.risk = Math.abs(P.e - p) } }
+  else if (k === 't1') { if (P.half) return false; P.t1 = p }
+  else if (k === 't2') { if (!P.t2) return false; P.t2 = p }
+  else if (k === 'e') { if (!pend) return false; P.e = p; P.risk = Math.abs(p - P.sl); if (last != null) { const ref = P.s === 1 ? last + P.sp : last; P.lim = P.s * (ref - p) >= 0 } }
+  else return false;
+  P.mg.push({ a: k, i, p }); return true;
+}
 function closePos(P, i, price) {
   if (P.done || P.bad) return;
   P.mg.push({ a: 'close', i });
@@ -1035,7 +1074,7 @@ function endPos(P, i, last) {
 function sim(sc, u, set, j0, mg, opt) {
   if (!u || u.dir === 'none') return null;
   const P = openPos(u, set, sc.hist[j0 - 1].c); if (P.bad) return P;
-  const C = sc.hist.slice(j0).concat(sc.fut), act = i => { if (mg) for (const m of mg) if (m.i === i) { if (m.a === 'be') moveBE(P, i); else closePos(P, i, i < 0 ? sc.hist[j0 - 1].c : C[i].c) } };
+  const C = sc.hist.slice(j0).concat(sc.fut), act = i => { if (mg) for (const m of mg) if (m.i === i) { const px = i < 0 ? sc.hist[j0 - 1].c : C[i].c; if (m.a === 'be') moveBE(P, i); else if (m.a === 'close') closePos(P, i, px); else modPos(P, i, m.a, m.p, px) } };
   act(-1);
   for (let i = 0; i < C.length && !P.done; i++) {
     const cps = stepPos(P, C[i], i);
@@ -1059,6 +1098,55 @@ function mgmtCompare(sc, u, set, j0, mg) {
   else if (d < -0.05) { st = 'wa'; tx = `Ta gestion t'a coûté ${f1(-d)} R par rapport à laisser faire (${fR(none.R)}).` }
   else tx = 'Ta gestion donne le même résultat que laisser faire.';
   return { st, tx, alt, best };
+}
+
+/* Après le trade : la note du SL tient compte de ta gestion (SL remonté au BE ou en gain une fois la position ouverte). */
+function gradeAfter(g, sc, u, set, P, j0) {
+  if (!g || !P || P.bad || !u || u.dir === 'none' || !P.mg || P.fi < -1) return g;
+  const mv = P.mg.filter(m => (m.a === 'be' || m.a === 'sl') && m.i >= P.fi).map(m => ({ i: m.i, p: m.a === 'be' ? P.e : m.p }));
+  const k = g.it.findIndex(x => x.k === 'sl'); if (!mv.length || k < 0) return g;
+  setDec(sc.dec);
+  const s = P.s, C = sc.hist.slice(j0).concat(sc.fut), px = i => i < 0 ? sc.hist[j0 - 1].c : C[Math.min(i, C.length - 1)].c, rAt = i => s * (px(i) - P.e) / P.risk;
+  const safe = mv.find(m => s * (m.p - P.e) >= -1e-9), last = mv[mv.length - 1], it = g.it.map(x => Object.assign({}, x)), x = it[k];
+  if (safe) {
+    const be = Math.abs(safe.p - P.e) < 1e-9, n = safe.i - Math.max(P.fi, -1);
+    x.tx += ` Puis ${be ? 'remonté au BE' : `remonté en gain (${fmt(safe.p)})`} ${n <= 1 ? 'dès la bougie suivante' : `après ${n} bougies`}, à ${fR(rAt(safe.i))} : le risque réel est tombé à ${be ? '0' : 'un gain garanti'}.`;
+    if (x.st === 'wa') { x.st = 'ok'; x.tx = x.tx.replace(/^Très large/, 'Large au départ') }
+  } else if (s * (last.p - P.sl) > 0) x.tx += ` Puis resserré à ${fmt(last.p)} à ${fR(rAt(last.i))} : risque réduit à ${f1(Math.abs(P.e - last.p) / P.risk)} R.`;
+  else return g;
+  const pts = it.reduce((t, q) => t + (q.st === 'ok' ? 1 : q.st === 'wa' ? 0.5 : 0), 0);
+  return { it, pts, max: g.max };
+}
+
+/* Ce qu'est devenu ton TP2 : atteint, atteint après ta sortie, ou manqué de combien. */
+function tp2Story(sc, u, P, j0) {
+  if (!P || P.bad || !u || !(u.t2 > 0) || P.fi < -1 || !P.t2) return '';
+  setDec(sc.dec);
+  const s = P.s, sp = P.sp, C = sc.hist.slice(j0).concat(sc.fut), t2 = P.t2, r2 = s * (t2 - P.e) / P.risk, UN = sc.unit || 1, du = d => `${f1(d / UN)} ${sc.un || 'pts'}`;
+  const fav = k => s === 1 ? k.h : k.l + sp, i0 = Math.max(P.fi, 0), iEnd = P.iEnd ?? C.length - 1;
+  let hit = -1, best = -Infinity, bestAfter = -Infinity;
+  for (let i = i0; i < C.length; i++) { const f = s * (fav(C[i]) - P.e); if (f > best) best = f; if (i > iEnd && f > bestAfter) bestAfter = f; if (hit < 0 && f >= s * (t2 - P.e) - 1e-9) hit = i }
+  const R = x => fR(x / P.risk);
+  if (P.out === 'tp' && P.ev.some(e => e.t === 'TP2')) return `TP2 atteint (${fR(r2)}).${bestAfter > (s * (t2 - P.e)) + 0.5 * P.risk ? ` Après ta sortie, le prix est encore allé jusqu'à ${R(bestAfter)} : ton TP2 était prudent.` : ' Bien placé : le mouvement s\'est arrêté peu après.'}`;
+  const how = { manual: 'ta clôture', be: 'ta sortie au BE', trail: 'ta sortie sur stop en gain', sl: 'ton stop', end: "la fin de l'exercice" }[P.out] || 'ta sortie';
+  if (hit > iEnd) return `Ton TP2 (${fR(r2)}) a été atteint ${hit - iEnd} bougie${hit - iEnd > 1 ? 's' : ''} après ${how}.`;
+  if (hit < 0) { const miss = s * (t2 - P.e) - best; return `TP2 jamais atteint : le prix est allé au mieux à ${R(best)}, à ${du(miss)} de ton TP2 (${fR(r2)}).${best < 0.6 * s * (t2 - P.e) ? ' Objectif trop loin pour ce mouvement.' : ''}` }
+  return '';
+}
+
+/* Ce qu'aurait donné le trade du setup prévu, et comment ton trade s'y compare. */
+function setupStory(sc, u, P, set) {
+  if (!sc || sc.real || !sc.ideal || sc.ideal.dir === 'none') return '';
+  setDec(sc.dec);
+  const iu = idealUser(sc), IP = sim(sc, iu, set, sc.hist.length); if (!IP || IP.bad) return '';
+  const R = IP.R, ok = R > 0.05, nm = u && u.dir === 'long' ? 'achat' : 'vente';
+  const idl = `Le trade du setup (${sc.ideal.dir === 'long' ? 'achat' : 'vente'} à ${fmt(iu.e)}) aurait fait ${fR(R)}.`;
+  if (!u || u.dir === 'none') return ok ? idl : `${idl} S'abstenir n'a rien coûté ici.`;
+  if (u.dir === sc.ideal.dir) return idl;
+  const mine = P && !P.bad && P.R != null ? P.R : 0;
+  if (mine > 0.05 && !ok) return `${idl} Ton ${nm} a profité de l'échec du setup : bonne lecture du marché, mais en dehors du setup prévu.`;
+  if (mine <= 0.05 && ok) return `${idl} Ton ${nm} allait contre le setup, qui a fonctionné.`;
+  return idl;
 }
 
 /* ---------- argent ---------- */
@@ -1154,14 +1242,14 @@ function statsOf(E) {
   return { n, taken: taken.length, filled: filled.length, rules, totR, totE, exp: filled.length ? sum(filled, e => e.R) / filled.length : 0, win: filled.length ? wins / filled.length : 0, decOk: dec.length ? dec.filter(Boolean).length / dec.length : 0, per, byT, byI, mgN: mg.length, mgD, curve, roll, dd };
 }
 
-G.SimuEngine = { INST, INSTS, instOf, detectInst, pickInst, rdx, GEN_VER, DEF, TYPES, TNAME, RULES, normSet, gpOf, slPadOf, gen, regen, build, idealUser, pickType, indAt, grade, sim, openPos, stepPos, moveBE, closePos, endPos, mgmtCompare, lotsFor, eurOf, fillPrice, prof, rsi, ursi, ema, aggTF, findFVG, findOB, autoOTE, oteFor, legDir, zonesFor, buildReal, pickReal, realOk, parseCSV, parseTime, decodeBuf, statsOf, withSeed, newSeed, setDec, fmt, f1, fR, fRR, hiOf, loOf, atr, tfLabel, hm, R2, setGen };
+G.SimuEngine = { INST, INSTS, instOf, detectInst, pickInst, rdx, GEN_VER, DEF, TYPES, TNAME, RULES, normSet, gpOf, slPadOf, gen, regen, build, idealUser, pickType, indAt, grade, sim, openPos, stepPos, moveBE, modPos, setupStory, gradeAfter, tp2Story, closePos, endPos, mgmtCompare, lotsFor, eurOf, fillPrice, prof, rsi, ursi, ema, aggTF, findFVG, findOB, autoOTE, oteFor, legDir, zonesFor, buildReal, pickReal, realOk, parseCSV, parseTime, decodeBuf, statsOf, withSeed, newSeed, setDec, fmt, f1, fR, fRR, hiOf, loOf, atr, tfLabel, hm, R2, setGen };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 </script>
 <script>
 {
 'use strict';
-const E = SimuEngine, VERSION = '1.1.0';
+const E = SimuEngine, VERSION = '1.4.0';
 const $ = id => document.getElementById(id);
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const f1 = E.f1, fR = E.fR;
@@ -1230,10 +1318,13 @@ class Chart {
     cv.addEventListener('pointerup', e => this.up(e)); cv.addEventListener('pointercancel', e => this.up(e));
     cv.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { this.hover = null; this.draw() } });
     cv.addEventListener('wheel', e => this.wheel(e), { passive: false });
+    cv.addEventListener('contextmenu', e => e.preventDefault());
     cv.addEventListener('dblclick', e => { const p = this.pos(e); if (this.geo && p.x > this.geo.pw) { this.view.man = null; this.draw() } });
   }
   defN(tf) { const w = this.cv.clientWidth || 390, base = tf === 1 ? (w < 600 ? 80 : 140) : tf === 5 ? (w < 600 ? 55 : 90) : (w < 600 ? 40 : 60); return base }
-  fit(tf) { this.view.n = this.defN(tf); this.view.man = null; this.view.follow = true; this.draw() }
+  fit(tf) { this.view.n = this.defN(tf); this.view.man = null; this.view.follow = true; this.meas = null; this.draw() }
+  dataAt(p) { const g = this.geo; return { i: this.view.x0 + p.x / (g.pw / this.view.n) - 0.5, p: g.mx - (clamp(p.y, g.top, g.top + g.ph) - g.top) / g.ph * (g.mx - g.mn) } }
+  startMeasure(p) { clearTimeout(this.lpT); const d = this.dataAt(p), m = this.src(); this.gest = { t: 'measure' }; this.meas = { a: d, b: Object.assign({}, d), tf: m ? m.tf : 1, live: true }; this.hover = null; try { navigator.vibrate && navigator.vibrate(8) } catch { } this.draw() }
   margin() { return Math.max(6, Math.round(this.view.n * (this.wide ? 0.4 : 0.2))) }
   series(m) {
     const sc = m.sc;
@@ -1258,30 +1349,39 @@ class Chart {
   clampV(nD) { const v = this.view; v.n = clamp(v.n, 12, Math.max(40, nD + 60)); v.x0 = clamp(v.x0, -v.n * 0.6, nD - v.n * 0.2) }
   zoomAt(px, f) { const v = this.view, g = this.geo; if (!g) return; if (v.follow) { v.n *= f; this.draw(); return } const s0 = g.pw / v.n, slot = v.x0 + px / s0; v.n *= f; v.n = clamp(v.n, 12, g.nD + 60); v.x0 = slot - px / (g.pw / v.n); this.draw() }
   hitLine(p) {
-    const m = this.src(); if (!m || !m.editable || !this.hit.length) return null;
-    let best = null, bd = 18;
-    for (const h of this.hit) { if (p.x < h.x0 - 14) continue; const d = Math.abs(h.y - p.y); if (d < bd) { bd = d; best = h.k } }
+    const m = this.src(); if (!m || !m.drag || !m.drag.length || !this.hit.length) return null;
+    let best = null, bd = Infinity;
+    for (const h of this.hit) {
+      if (!m.drag.includes(h.k)) continue; const d = Math.abs(h.y - p.y);
+      const onGrip = p.x >= h.gx0 - 10 && p.x <= h.gx1 + 10, onLine = p.x >= h.x0 - 8 && p.x <= h.x1 + 8;
+      if ((onGrip && d <= 22) || (onLine && d <= 14)) if (d < bd) { bd = d; best = h.k }
+    }
     return best;
   }
+  inBox(p) { const m = this.src(), b = this.boxHit; return !!(m && m.box && b && p.x >= b.x0 && p.x <= b.x1 && p.y >= b.y0 && p.y <= b.y1) }
   down(e) {
     if (!this.geo) return; try { this.cv.setPointerCapture(e.pointerId) } catch { }
     const p = this.pos(e); this.ptrs.set(e.pointerId, p);
-    if (this.ptrs.size === 2) { const [a, b] = [...this.ptrs.values()], mx = (a.x + b.x) / 2; this.gest = { t: 'pinch', d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, n0: this.view.n, cx: mx, slot: this.view.x0 + mx / (this.geo.pw / this.view.n) }; this.view.follow = false; return }
+    clearTimeout(this.lpT);
+    if (this.ptrs.size === 2) { if (this.meas && this.meas.live) this.meas = null; const [a, b] = [...this.ptrs.values()], mx = (a.x + b.x) / 2; this.gest = { t: 'pinch', d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, n0: this.view.n, cx: mx, slot: this.view.x0 + mx / (this.geo.pw / this.view.n) }; this.view.follow = false; return }
     if (this.ptrs.size > 2) return;
     if (p.x > this.geo.pw) { this.gest = { t: 'axis', sy: p.y, mn: this.geo.mn, mx: this.geo.mx }; return }
     const inPlot = p.y <= this.geo.top + this.geo.ph, k = inPlot ? this.hitLine(p) : null;
-    if (k) { this.gest = { t: 'line', k, sy: p.y, p0: this.priceAt(p.y) }; if (this.opt.onDragStart) this.opt.onDragStart(k); this.draw(); return }
+    if (k) { this.gest = { t: 'line', k, sy: p.y, px: p.x, py: p.y, p0: this.priceAt(p.y) }; if (this.opt.onDragStart) this.opt.onDragStart(k); this.draw(); return }
+    if (inPlot && this.inBox(p)) { this.gest = { t: 'box', k: 'box', sy: p.y, sx: p.x, px: p.x, py: p.y, p0: this.priceAt(p.y) }; if (this.opt.onDragStart) this.opt.onDragStart('box'); this.lpT = setTimeout(() => { const g = this.gest; if (g && g.t === 'box' && !g.mv && this.ptrs.size === 1) this.startMeasure({ x: g.sx, y: g.sy }) }, 450); this.draw(); return }
     this.gest = { t: 'pend', sx: p.x, sy: p.y, x0: this.view.x0, mn: this.geo.mn, mx: this.geo.mx, man: !!this.view.man, inPlot };
+    if (inPlot) { if (e.shiftKey && e.pointerType === 'mouse') { this.startMeasure(p); return } this.lpT = setTimeout(() => { if (this.gest && this.gest.t === 'pend' && this.ptrs.size === 1) this.startMeasure({ x: this.gest.sx, y: this.gest.sy }) }, 380) }
   }
   move(e) {
     const p = this.pos(e);
-    if (e.pointerType === 'mouse' && !this.ptrs.size) { this.hover = p; this.cv.style.cursor = this.hitLine(p) ? 'ns-resize' : 'crosshair'; this.draw(); return }
+    if (e.pointerType === 'mouse' && !this.ptrs.size) { this.hover = p; this.cv.style.cursor = this.hitLine(p) ? 'ns-resize' : this.inBox(p) ? 'move' : 'crosshair'; this.draw(); return }
     if (!this.ptrs.has(e.pointerId) || !this.gest) return; this.ptrs.set(e.pointerId, p);
     const g = this.gest, v = this.view;
     if (g.t === 'pinch') { if (this.ptrs.size < 2) return; const [a, b] = [...this.ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y) || 1; v.n = clamp(g.n0 * g.d0 / d, 12, this.geo.nD + 60); v.x0 = g.slot - g.cx / (this.geo.pw / v.n); this.draw(); return }
-    if (g.t === 'line') { if (this.opt.onDrag) this.opt.onDrag(g.k, this.priceAt(p.y), g); return }
+    if (g.t === 'measure') { if (this.meas) { this.meas.b = this.dataAt(p) } this.draw(); return }
+    if (g.t === 'line' || g.t === 'box') { if (!g.mv && Math.hypot(p.x - (g.sx ?? p.x), p.y - g.sy) > 4) { g.mv = true; clearTimeout(this.lpT) } if (g.t === 'box' && !g.mv) return; g.px = p.x; g.py = p.y; if (this.opt.onDrag) this.opt.onDrag(g.k, this.priceAt(p.y), g); return }
     if (g.t === 'axis') { const f = Math.exp((p.y - g.sy) * 0.006), c = (g.mn + g.mx) / 2, h = (g.mx - g.mn) / 2 * f; v.man = { mn: c - h, mx: c + h }; this.draw(); return }
-    if (g.t === 'pend' && Math.hypot(p.x - g.sx, p.y - g.sy) > 7) { g.t = 'pan'; v.follow = false }
+    if (g.t === 'pend' && Math.hypot(p.x - g.sx, p.y - g.sy) > 7) { g.t = 'pan'; v.follow = false; clearTimeout(this.lpT) }
     if (g.t === 'pan') {
       const s0 = this.geo.pw / v.n; v.x0 = g.x0 - (p.x - g.sx) / s0;
       if (!g.man && Math.abs(p.y - g.sy) > 30) { g.man = true; g.sy = p.y; g.mn = this.geo.mn; g.mx = this.geo.mx }
@@ -1291,9 +1391,10 @@ class Chart {
   }
   up(e) {
     if (!this.ptrs.has(e.pointerId)) return; this.ptrs.delete(e.pointerId);
-    const g = this.gest;
-    if (g && g.t === 'pend' && e.type === 'pointerup' && g.inPlot && this.opt.onTap) this.opt.onTap(this.priceAt(g.sy));
-    if (g && g.t === 'line' && this.opt.onDragEnd) this.opt.onDragEnd(g.k);
+    const g = this.gest; clearTimeout(this.lpT);
+    if (g && g.t === 'measure' && this.meas) this.meas.live = false;
+    else if (g && g.t === 'pend' && e.type === 'pointerup' && g.inPlot) { if (this.meas) this.meas = null; else if (this.opt.onTap) this.opt.onTap(this.priceAt(g.sy)) }
+    if (g && (g.t === 'line' || g.t === 'box') && this.opt.onDragEnd) this.opt.onDragEnd(g.k);
     if (!this.ptrs.size) this.gest = null; this.draw();
   }
   wheel(e) {
@@ -1359,41 +1460,86 @@ class Chart {
     for (let i = iA; i <= iB; i++) { const k = ser[i], c = k.c >= k.o ? C.up : C.dn, xx = X(i), xl = Math.round(xx) + 0.5; cx.strokeStyle = c; cx.beginPath(); cx.moveTo(xl, y(k.h)); cx.lineTo(xl, y(k.l)); cx.stroke(); const yo = y(k.o), yc = y(k.c); cx.fillStyle = c; cx.fillRect(xx - cw / 2, Math.min(yo, yc), cw, Math.max(1, Math.abs(yc - yo))) }
     if (m.idealOn && sc.ideal && sc.ideal.dir !== 'none' && sc.ideal.zone) {
       const Z = sc.ideal, zz = Z.conf && Z.conf.length ? Z.conf[0] : { lo: Z.zone[0], hi: Z.zone[1] }, xs = Math.max(0, gx(m.decG >= 0 ? m.decG - Math.round(25 / m.tf * m.tf) : off));
-      cx.strokeStyle = C.bl; cx.lineWidth = 1.5; cx.setLineDash([4, 3]); cx.strokeRect(xs, y(zz.hi), pw - xs, y(zz.lo) - y(zz.hi)); cx.setLineDash([]); cx.lineWidth = 1; cx.fillStyle = C.bl; cx.textAlign = 'left'; cx.fillText('Zone idéale', xs + 4, y(zz.hi) - 7);
-      hl(Z.sl, al(C.dn, 0.9), 'SL idéal', [5, 4], xs, pw, 'left'); hl(Z.tp1, al(C.up, 0.9), 'TP1 idéal', [5, 4], xs, pw, 'left'); if (Z.tp2) hl(Z.tp2, al(C.up, 0.9), 'TP2 idéal', [5, 4], xs, pw, 'left');
+      cx.strokeStyle = C.bl; cx.lineWidth = 1.5; cx.setLineDash([4, 3]); cx.strokeRect(xs, y(zz.hi), pw - xs, y(zz.lo) - y(zz.hi)); cx.setLineDash([]); cx.lineWidth = 1; cx.fillStyle = C.bl; cx.textAlign = 'left'; cx.fillText(`Zone du setup (${Z.dir === 'long' ? 'achat' : 'vente'})`, xs + 4, y(zz.hi) - 7);
+      hl(Z.sl, al(C.dn, 0.9), 'SL setup', [5, 4], xs, pw, 'left'); hl(Z.tp1, al(C.up, 0.9), 'TP1 setup', [5, 4], xs, pw, 'left'); if (Z.tp2) hl(Z.tp2, al(C.up, 0.9), 'TP2 setup', [5, 4], xs, pw, 'left');
     }
-    /* outil position longue / courte */
-    this.hit = []; const tags = [];
-    const u = m.u;
+    /* outil position longue / courte : chaque ligne a sa poignée (Entrée, SL, TP1, TP2), le cadre déplace tout */
+    this.hit = []; this.boxHit = null; const tags = []; let bub = null;
+    const u = m.u, drag = m.drag || [];
     if (u && u.dir && u.dir !== 'none' && u.e > 0) {
       const s = u.dir === 'long' ? 1 : -1, ag = m.toolG != null ? m.toolG : off + sc.hist.length - 1;
-      let x0 = Math.max(0, X(D(ag)) + (m.editable ? sw : -sw / 2)), x1 = Math.min(pw - 2, Math.max(x0 + Math.max(150, pw * 0.36), xR + 6));
-      if (x1 - x0 < 120) x0 = Math.max(0, x1 - 120);
-      const stop = u.stop != null ? u.stop : u.sl, tf = u.t2 > 0 ? u.t2 : u.t1, ye = y(u.e), money = m.money || (() => null);
+      let x0 = Math.max(0, X(D(ag)) + (m.editable ? sw : -sw / 2)), x1 = Math.min(pw - 2, Math.max(x0 + Math.max(170, pw * 0.4), xR + 6));
+      if (x1 - x0 < 140) x0 = Math.max(0, x1 - 140);
+      const stop = u.stop != null ? u.stop : u.sl, tf = u.t2 > 0 ? u.t2 : u.t1, ye = y(u.e), money = m.money || (() => null), un = v => `${f1(v / (sc.unit || 1))} ${sc.un || ''}`.trim();
       if (stop > 0) { const ys = y(stop); cx.fillStyle = al(C.dn, 0.2); cx.fillRect(x0, Math.min(ye, ys), x1 - x0, Math.abs(ys - ye)) }
       if (tf > 0) { const yt = y(tf); cx.fillStyle = al(C.up, 0.2); cx.fillRect(x0, Math.min(ye, yt), x1 - x0, Math.abs(yt - ye)) }
-      const act = m.active, gl = this.gest && this.gest.t === 'line' ? this.gest.k : null;
-      const line = (k, p, c, dash) => { if (!(p > 0)) return; const yy = Math.round(y(p)) + 0.5, w = gl === k || act === k ? 2 : 1; cx.strokeStyle = c; cx.lineWidth = w; cx.setLineDash(dash || []); cx.beginPath(); cx.moveTo(x0, yy); cx.lineTo(x1, yy); cx.stroke(); cx.setLineDash([]); cx.lineWidth = 1; this.hit.push({ k, y: yy, x0 }); tags.push([p, c]) };
-      line('t2', u.t2, C.up); line('t1', u.t1, C.up, u.t2 > 0 ? [4, 3] : null); line('sl', stop, C.dn); line('e', u.e, C.dark ? '#b2b5be' : '#434651');
+      const top0 = Math.min(ye, stop > 0 ? y(stop) : ye, tf > 0 ? y(tf) : ye), bot0 = Math.max(ye, stop > 0 ? y(stop) : ye, tf > 0 ? y(tf) : ye);
+      if (m.box) this.boxHit = { x0, x1, y0: top0, y1: bot0 };
+      const act = m.active, gl = this.gest && (this.gest.t === 'line' || this.gest.t === 'box') ? this.gest.k : null;
+      const NM = { e: 'Entrée', sl: u.stop != null && Math.abs(u.stop - u.e) < 1e-9 ? 'SL (BE)' : 'SL', t1: u.t2 > 0 ? 'TP1' : 'TP', t2: 'TP2' };
+      const COLK = { e: C.dark ? '#b2b5be' : '#434651', sl: C.dn, t1: C.up, t2: C.up };
+      cx.font = fnt(700, 11);
+      const line = (k, p, dash) => {
+        if (!(p > 0)) return; const yy = Math.round(y(p)) + 0.5, on = gl === k || gl === 'box' || act === k, c = COLK[k];
+        cx.strokeStyle = c; cx.lineWidth = on ? 2.2 : 1.3; cx.setLineDash(dash || []); cx.beginPath(); cx.moveTo(x0, yy); cx.lineTo(x1, yy); cx.stroke(); cx.setLineDash([]); cx.lineWidth = 1;
+        const lw = cx.measureText(NM[k]).width + 16, gx1 = x1 - 2, gx0 = gx1 - lw;
+        this.hit.push({ k, y: yy, x0, x1, gx0, gx1 }); tags.push([p, k === 'e' ? C.bl : c]);
+      };
+      line('t2', u.t2); line('t1', u.t1, u.t2 > 0 ? [5, 3] : null); line('sl', stop); line('e', u.e);
       if (u.stop != null && Math.abs(u.stop - u.sl) > 1e-9) hl(u.sl, al(C.dn, 0.5), null, [2, 3], x0, x1);
-      const risk = Math.abs(u.e - u.sl), xe = m.editable ? x1 - 30 : x1, lab = (p, txt, c) => { cx.font = fnt(600, 11); const w = cx.measureText(txt).width + 12, xm = (x0 + xe) / 2, yy = y(p); cx.fillStyle = c; const bx = clamp(Math.min(xm - w / 2, xe - w), 0, pw - w); cx.beginPath(); if (cx.roundRect) cx.roundRect(bx, yy - 9, w, 18, 4); else cx.rect(bx, yy - 9, w, 18); cx.fill(); cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.fillText(txt, bx + w / 2, yy); cx.font = fnt(400, 11) };
-      if (tf > 0 && risk > 0) { const d = Math.abs(tf - u.e), mo = money(d); lab(u.e + s * d / 2, `Cible ${f1(d / (sc.unit || 1))} ${sc.un || ''} (${nf(d / u.e * 100, 2)} %)${mo != null ? ' ' + eur(mo, false) : ''} · ${f1(d / risk)} R`, al(C.up, 0.95)) }
-      if (stop > 0 && Math.abs(stop - u.e) > 0) { const d = Math.abs(stop - u.e), mo = money(d); lab((stop + u.e) / 2, `Stop ${f1(d / (sc.unit || 1))} ${sc.un || ''} (${nf(d / u.e * 100, 2)} %)${mo != null ? ' ' + eur(mo, false) : ''}`, al(C.dn, 0.95)) }
+      const risk = Math.abs(u.e - u.sl), xe = x1 - 64;
+      const lab = (p, txt, c) => { cx.font = fnt(600, 11); const w = cx.measureText(txt).width + 12, xm = (x0 + xe) / 2, yy = y(p); cx.fillStyle = c; const bx = clamp(Math.min(xm - w / 2, xe - w), 0, pw - w); cx.beginPath(); if (cx.roundRect) cx.roundRect(bx, yy - 9, w, 18, 4); else cx.rect(bx, yy - 9, w, 18); cx.fill(); cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.fillText(txt, bx + w / 2, yy); cx.font = fnt(400, 11) };
+      if (tf > 0 && risk > 0 && Math.abs(y(tf) - ye) > 22) { const d = Math.abs(tf - u.e), mo = money(d); lab(u.e + s * d / 2, `Cible ${un(d)}${mo != null ? ' · ' + eur(mo, false) : ''} · ${f1(d / risk)} R`, al(C.up, 0.95)) }
+      if (stop > 0 && Math.abs(y(stop) - ye) > 22) { const d = Math.abs(stop - u.e), mo = money(d); lab((stop + u.e) / 2, `Stop ${un(d)}${mo != null ? ' · ' + eur(mo, false) : ''}`, al(C.dn, 0.95)) }
       const ctr = m.live || `${s === 1 ? 'Long' : 'Short'}${u.lots ? ' ' + nf(u.lots, 2) : ''}${tf > 0 && risk > 0 ? ' · Ratio ' + f1(Math.abs(tf - u.e) / risk) : ''}`;
       lab(u.e, ctr, C.dark ? '#434651' : '#131722');
-      if (m.editable) {
-        cx.lineWidth = 1.5;
-        for (const h of this.hit) { const p = h.k === 'e' ? u.e : h.k === 'sl' ? stop : u[h.k], c = h.k === 'e' ? C.bl : h.k === 'sl' ? C.dn : C.up, hx = x1 - 14; cx.fillStyle = C.bg; cx.strokeStyle = c; cx.beginPath(); cx.rect(x0 - 4, y(p) - 4, 8, 8); cx.fill(); cx.stroke(); cx.fillStyle = c; cx.beginPath(); if (cx.roundRect) cx.roundRect(hx - 11, y(p) - 8, 22, 16, 4); else cx.rect(hx - 11, y(p) - 8, 22, 16); cx.fill(); cx.strokeStyle = '#fff'; cx.beginPath(); for (const d of [-4, 0, 4]) { cx.moveTo(hx + d, y(p) - 4); cx.lineTo(hx + d, y(p) + 4) } cx.stroke() }
-        cx.lineWidth = 1;
+      /* poignées nommées à droite de chaque ligne déplaçable */
+      for (const h of this.hit) {
+        if (!drag.includes(h.k)) continue; const c = h.k === 'e' ? C.bl : COLK[h.k], on = gl === h.k;
+        cx.fillStyle = c; cx.beginPath(); if (cx.roundRect) cx.roundRect(h.gx0, h.y - 10, h.gx1 - h.gx0, 20, 5); else cx.rect(h.gx0, h.y - 10, h.gx1 - h.gx0, 20); cx.fill();
+        if (on) { cx.strokeStyle = '#fff'; cx.lineWidth = 1.5; cx.stroke(); cx.lineWidth = 1 }
+        cx.font = fnt(700, 11); cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.fillText(NM[h.k] + ' ↕', (h.gx0 + h.gx1) / 2, h.y + 0.5);
       }
+      /* bulle pendant le glissement */
+      const g = this.gest;
+      if (g && (g.t === 'line' || g.t === 'box')) {
+        const k = g.k === 'box' ? 'e' : g.k, p = k === 'sl' ? stop : u[k];
+        if (p > 0) {
+          let t = `${g.k === 'box' ? 'Position' : NM[k]} ${E.fmt(p)}`;
+          if (k === 'sl') { const d = Math.abs(p - u.e), mo = money(d); t += ` · ${un(d)}${mo != null ? ' · −' + eur(mo, false) : ''}` }
+          else if (k === 't1' || k === 't2') { const d = s * (p - u.e), mo = money(d); t += ` · ${risk ? f1(d / risk) : '–'} R${mo != null ? ' · ' + eur(mo) : ''}` }
+          else if (g.k === 'box' && tf > 0 && risk) t += ` · Ratio ${f1(Math.abs(tf - u.e) / risk)}`;
+          bub = { t, p, c: k === 'sl' ? C.dn : k === 'e' ? C.bl : C.up, px: g.px };
+        }
+      }
+      cx.font = fnt(400, 11);
     }
     if (m.ev) for (const ev of m.ev) {
       const di = D(ev.g); if (di >= nD || di < iA - 1 || di > iB + 1) continue; const xx = X(di), yy = y(ev.p), c = ev.t === 'SL' || ev.t === 'Annulé' ? C.dn : ev.t === 'Entrée' ? C.bl : ev.t === 'BE' || ev.t === 'Fin' || ev.t === 'Clôture' ? C.mu : C.up;
       cx.fillStyle = c; cx.strokeStyle = C.bg; cx.lineWidth = 2; cx.beginPath(); cx.arc(xx, yy, 5, 0, Math.PI * 2); cx.fill(); cx.stroke(); cx.lineWidth = 1; cx.font = fnt(600, 11); cx.textAlign = 'center'; cx.fillText(ev.t, xx, yy + (ev.t === 'SL' ? -14 : 14)); cx.font = fnt(400, 11);
     }
+    if (bub) { cx.font = fnt(700, 12); const w = cx.measureText(bub.t).width + 16, bx = clamp((bub.px || pw / 2) - w / 2, 2, pw - w - 2), by = clamp(y(bub.p) - 42, top + 2, top + ph - 26);
+      cx.fillStyle = C.dark ? 'rgba(19,23,34,.96)' : 'rgba(255,255,255,.97)'; cx.strokeStyle = bub.c; cx.lineWidth = 1.5; cx.beginPath(); if (cx.roundRect) cx.roundRect(bx, by, w, 24, 6); else cx.rect(bx, by, w, 24); cx.fill(); cx.stroke(); cx.lineWidth = 1;
+      cx.fillStyle = C.ink; cx.textAlign = 'center'; cx.fillText(bub.t, bx + w / 2, by + 12.5); cx.font = fnt(400, 11) }
     const lk = ser[nD - 1], lc = lk.c >= lk.o ? C.up : C.dn;
     cx.setLineDash([1, 3]); cx.strokeStyle = lc; cx.beginPath(); cx.moveTo(0, Math.round(y(lk.c)) + 0.5); cx.lineTo(pw, Math.round(y(lk.c)) + 0.5); cx.stroke(); cx.setLineDash([]);
-    if (this.hover && this.hover.x < pw && this.hover.y < top + ph) { cx.setLineDash([4, 4]); cx.strokeStyle = al(C.mu, 0.9); cx.beginPath(); cx.moveTo(Math.round(this.hover.x) + 0.5, top); cx.lineTo(Math.round(this.hover.x) + 0.5, top + ph); cx.moveTo(0, Math.round(this.hover.y) + 0.5); cx.lineTo(pw, Math.round(this.hover.y) + 0.5); cx.stroke(); cx.setLineDash([]) }
+    const MS = this.meas && this.meas.tf === m.tf ? this.meas : null; let mInfo = null;
+    if (MS) {
+      const xa = X(MS.a.i), ya = y(MS.a.p), xb = X(MS.b.i), yb = y(MS.b.p), moved = Math.abs(xb - xa) > 6 || Math.abs(yb - ya) > 6;
+      if (moved) {
+        const c = MS.b.p >= MS.a.p ? C.bl : C.dn, x0 = Math.min(xa, xb), y0 = Math.min(ya, yb), w = Math.abs(xb - xa), h = Math.abs(yb - ya), xm = (xa + xb) / 2, ym = (ya + yb) / 2;
+        cx.fillStyle = al(c, 0.16); cx.fillRect(x0, y0, w, h); cx.strokeStyle = al(c, 0.9); cx.lineWidth = 1.2;
+        const arrow = (x1, y1, x2, y2) => { cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke(); const a = Math.atan2(y2 - y1, x2 - x1); if (Math.hypot(x2 - x1, y2 - y1) > 14) { cx.beginPath(); cx.moveTo(x2, y2); cx.lineTo(x2 - 7 * Math.cos(a - 0.45), y2 - 7 * Math.sin(a - 0.45)); cx.moveTo(x2, y2); cx.lineTo(x2 - 7 * Math.cos(a + 0.45), y2 - 7 * Math.sin(a + 0.45)); cx.stroke() } };
+        arrow(xm, ya, xm, yb); arrow(xa, ym, xb, ym); cx.lineWidth = 1;
+        const dp = MS.b.p - MS.a.p, bars = Math.round(MS.b.i - MS.a.i), mins = Math.abs(bars) * m.tf, sg = dp >= 0 ? '+' : '−', uu = m.u && m.u.e > 0 && m.u.sl > 0 ? Math.abs(m.u.e - m.u.sl) : 0;
+        const dur = mins < 60 ? `${mins} min` : `${Math.floor(mins / 60)} h${mins % 60 ? ' ' + String(mins % 60).padStart(2, '0') : ''}`;
+        mInfo = { c, x: xb, y: yb, up: yb < ya, l1: `${sg}${E.fmt(Math.abs(dp))} (${sg}${nf(Math.abs(dp / MS.a.p * 100), 2)} %) · ${f1(Math.abs(dp) / (sc.unit || 1))} ${sc.un || ''}`.trim(), l2: `${Math.abs(bars)} bougie${Math.abs(bars) > 1 ? 's' : ''} · ${dur}${uu ? ' · ' + f1(Math.abs(dp) / uu) + ' R' : ''}` };
+      }
+      cx.setLineDash([4, 4]); cx.strokeStyle = C.dark ? 'rgba(209,212,220,.75)' : 'rgba(19,23,34,.6)';
+      cx.beginPath(); cx.moveTo(Math.round(xb) + 0.5, top); cx.lineTo(Math.round(xb) + 0.5, top + ph); cx.moveTo(0, Math.round(yb) + 0.5); cx.lineTo(pw, Math.round(yb) + 0.5); cx.stroke(); cx.setLineDash([]);
+      this.mPx = { x: xb, y: yb, p: MS.b.p, i: MS.b.i };
+    } else this.mPx = null;
+    if (!MS && this.hover && this.hover.x < pw && this.hover.y < top + ph) { cx.setLineDash([4, 4]); cx.strokeStyle = al(C.mu, 0.9); cx.beginPath(); cx.moveTo(Math.round(this.hover.x) + 0.5, top); cx.lineTo(Math.round(this.hover.x) + 0.5, top + ph); cx.moveTo(0, Math.round(this.hover.y) + 0.5); cx.lineTo(pw, Math.round(this.hover.y) + 0.5); cx.stroke(); cx.setLineDash([]) }
     cx.restore();
     /* échelle de prix */
     cx.strokeStyle = C.ln; cx.beginPath(); cx.moveTo(pw + 0.5, 0); cx.lineTo(pw + 0.5, H); cx.stroke();
@@ -1403,6 +1549,19 @@ class Chart {
     const tag = (p, bg, t) => { const yy = y(p); if (yy < top || yy > top + ph) return; cx.fillStyle = bg; if (cx.roundRect) { cx.beginPath(); cx.roundRect(pw + 1, yy - 9, ax - 3, 18, 3); cx.fill() } else cx.fillRect(pw + 1, yy - 9, ax - 3, 18); cx.fillStyle = '#fff'; cx.font = fnt(600, 11); cx.fillText(t, pw + 5, yy); cx.font = fnt(400, 11) };
     tag(lk.c, lc, E.fmt(lk.c)); for (const [p, c] of tags) tag(p, c, E.fmt(p));
     if (this.hover && this.hover.x < pw && this.hover.y < top + ph) tag(this.priceAt(this.hover.y), C.dark ? '#363a45' : '#131722', E.fmt(this.priceAt(this.hover.y)));
+    if (this.mPx) {
+      const q = this.mPx, bg = C.dark ? '#363a45' : '#131722';
+      if (q.y >= top && q.y <= top + ph) tag(q.p, bg, E.fmt(q.p));
+      const ii = Math.round(q.i), lastT = ser[nD - 1].t, t = ii < nD && ii >= 0 ? ser[ii].t : ii >= nD ? lastT + (ii - nD + 1) * m.tf : ser[0].t + ii * m.tf;
+      const tt = sc.real ? `${wallDate(t).slice(0, 5)} ${hhmm(t)}` : hhmm(t); cx.font = fnt(600, 11); const tw = cx.measureText(tt).width + 12, tx = clamp(q.x - tw / 2, 0, pw - tw);
+      cx.fillStyle = bg; cx.fillRect(tx, H - tax + 1, tw, tax - 2); cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.fillText(tt, tx + tw / 2, H - tax / 2); cx.font = fnt(400, 11);
+    }
+    if (mInfo) {
+      cx.font = fnt(700, 12); const w = Math.max(cx.measureText(mInfo.l1).width, cx.measureText(mInfo.l2).width) + 18, h = 40;
+      const bx = clamp(mInfo.x - w / 2, 2, pw - w - 2), by = clamp(mInfo.up ? mInfo.y - h - 12 : mInfo.y + 12, top + 2, top + ph - h - 2);
+      cx.fillStyle = mInfo.c; cx.beginPath(); if (cx.roundRect) cx.roundRect(bx, by, w, h, 6); else cx.rect(bx, by, w, h); cx.fill();
+      cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.fillText(mInfo.l1, bx + w / 2, by + 13); cx.font = fnt(600, 11); cx.fillText(mInfo.l2, bx + w / 2, by + 29); cx.font = fnt(400, 11);
+    }
     if (v.man) { cx.fillStyle = C.mu; cx.textAlign = 'left'; cx.fillText('manuel', pw + 6, top + 4) }
     /* RSI */
     if (rsiH) {
@@ -1421,7 +1580,7 @@ class Chart {
     cx.strokeStyle = C.ln; cx.beginPath(); cx.moveTo(0, H - tax + 0.5); cx.lineTo(W, H - tax + 0.5); cx.stroke();
     cx.fillStyle = C.mu; cx.textAlign = 'center';
     for (let i = iA; i <= iB; i++) { const t = ser[i].t; if (((t % every) + every) % every === 0) { const xx = X(i); if (xx > 18 && xx < pw - 18) cx.fillText(t % 1440 === 0 ? wallDate(t).slice(0, 5) : hhmm(t), xx, H - tax / 2) } }
-    if (this.opt.legend) { let hi = nD - 1; if (this.hover && this.hover.x < pw) hi = clamp(Math.floor(this.hover.x / sw + v.x0), 0, nD - 1); this.opt.legend(ser[hi], sc) }
+    if (this.opt.legend) { let hi = nD - 1; if (this.mPx) hi = clamp(Math.round(this.mPx.i), 0, nD - 1); else if (this.hover && this.hover.x < pw) hi = clamp(Math.floor(this.hover.x / sw + v.x0), 0, nD - 1); this.opt.legend(ser[hi], sc) }
     if (this.opt.after) this.opt.after(top + ph);
   }
 }
@@ -1447,23 +1606,48 @@ function liveLabel() {
 function openR() { const P = T.P, px = P.s === 1 ? bid() : bid() + P.sp; return P.real + P.rem * P.s * (px - P.e) / P.risk }
 function tModel() {
   if (!T.sc) return null;
-  const sc = T.sc, look = T.phase === 'look', u = look ? T.u : T.uu;
-  const mu = u && u.dir !== 'none' ? Object.assign({}, u, { lots: look ? T.lots : T.lotsUsed, stop: !look && T.P && !T.P.bad ? T.P.stop : null }) : null;
-  const ev = T.P && T.P.ev ? T.P.ev.filter(e => e.i < T.rev).map(e => ({ g: sc.off + T.j0 + e.i, p: e.p, t: e.t })) : [];
-  return { sc, tf: T.tf, rc: rc(), decG: look ? -1 : sc.off + T.j0 - 1, u: mu, ev, idealOn: T.phase === 'done', ind: curInd(), editable: look && !!(T.u && T.u.dir), show: S.set.show, toolG: sc.off + (look ? T.j : T.j0) - 1, active: T.act, live: liveLabel(), money: d => E.eurOf(d, look ? T.lots : T.lotsUsed, T.set, sc) };
+  const sc = T.sc, look = T.phase === 'look', P = T.P;
+  let mu = null, drag = [];
+  if (look && T.u && T.u.dir) { mu = Object.assign({}, T.u, { lots: T.lots }); drag = ['t2', 't1', 'sl', 'e'] }
+  else if (!look && T.uu && T.uu.dir !== 'none') {
+    if (P && !P.bad) {
+      mu = { dir: T.uu.dir, type: T.uu.type, e: P.e, sl: P.sl, t1: P.t1, t2: P.t2, stop: P.stop, lots: T.lotsUsed };
+      if (T.prev) { const { k, p } = T.prev; if (k === 'sl') { mu.stop = p; if (P.fi < -1) mu.sl = p } else mu[k] = p }
+      if (T.phase === 'run' && !P.done) drag = ['t2', 't1', 'sl', 'e'].filter(k => (k !== 't2' || P.t2) && (k !== 't1' || !P.half) && (k !== 'e' || P.fi < -1));
+    } else mu = Object.assign({}, T.uu, { lots: T.lotsUsed });
+  }
+  const ev = P && P.ev ? P.ev.filter(e => e.i < T.rev).map(e => ({ g: sc.off + T.j0 + e.i, p: e.p, t: e.t })) : [];
+  return { sc, tf: T.tf, rc: rc(), decG: look ? -1 : sc.off + T.j0 - 1, u: mu, drag, box: look && !!mu, ev, idealOn: T.phase === 'done', ind: curInd(), editable: look && !!mu, show: S.set.show, toolG: sc.off + (look ? T.j : T.j0) - 1, active: T.act, live: liveLabel(), money: d => E.eurOf(d, look ? T.lots : T.lotsUsed, T.set, sc) };
 }
 const chart = new Chart($('cv'), {
   src: tModel,
   rsiHi: () => S.set.rsiHi, rsiLo: () => S.set.rsiLo,
   onTap: p => { if (T.phase !== 'look' || !T.u || !T.act) return; setLevel(T.act, p); T.act = null; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); renderOrder(); chart.draw() },
-  onDragStart: k => { T.drag0 = Object.assign({}, T.u); T.act = null },
-  onDrag: (k, p) => {
-    const u = T.u, d0 = T.drag0; if (!u || !d0) return;
-    if (k === 'e') { const d = p - d0.e; for (const f of ['e', 'sl', 't1', 't2']) if (d0[f] > 0) u[f] = RD(d0[f] + d); autoType(true) }
-    else u[k] = RP(p);
-    calcLots(); renderOrder(); chart.draw();
+  onDragStart: k => {
+    if (T.phase === 'look') { T.drag0 = Object.assign({}, T.u); T.act = null; return }
+    T.wasPlaying = T.playing && !T.fast; playing(false); T.prev = null;
   },
-  onDragEnd: () => { T.drag0 = null; renderOrder() },
+  onDrag: (k, p, g) => {
+    if (T.phase === 'look') {
+      const u = T.u, d0 = T.drag0; if (!u || !d0) return;
+      if (k === 'box') { const d = RP(p) - RP(g.p0); for (const f of ['e', 'sl', 't1', 't2']) if (d0[f] > 0) u[f] = RD(d0[f] + d); autoType(true) }
+      else { u[k] = clampLook(k, RP(p), u); if (k === 'e') autoType(true) }
+      calcLots(); renderOrder(); chart.draw(); return;
+    }
+    if (T.phase === 'run' && T.P && !T.P.done && k !== 'box') { T.prev = { k, p: clampRun(k, RP(p)) }; chart.draw() }
+  },
+  onDragEnd: k => {
+    if (T.phase === 'look') { T.drag0 = null; renderOrder(); return }
+    const pv = T.prev; T.prev = null;
+    if (pv && T.P && !T.P.done) {
+      const i = T.rev - 1, last = i < 0 ? T.sc.hist[T.j0 - 1].c : T.C[i].c;
+      if (Math.abs((pv.k === 'sl' ? T.P.stop : T.P[pv.k]) - pv.p) > 1e-12 && E.modPos(T.P, i, pv.k, pv.p, last)) {
+        if (T.P.fi < -1) T.riskEUR = E.eurOf(T.P.risk, T.lotsUsed, T.set, T.sc);
+        toast(`${pv.k === 'sl' ? (Math.abs(pv.p - T.P.e) < 1e-9 ? 'SL au prix d\'entrée' : 'SL déplacé') : pv.k === 'e' ? 'Entrée déplacée' : (pv.k === 't1' ? (T.P.t2 ? 'TP1' : 'TP') : 'TP2') + ' déplacé'} : ${E.fmt(pv.p)}`);
+      }
+    }
+    renderPos(); chart.draw(); if (T.wasPlaying) playing(true);
+  },
   legend: (k, sc) => {
     if (!k) return; const c = k.c >= k.o ? 'up' : 'dn', f = E.fmt;
     $('lg1').innerHTML = `<b>${esc(sc.sym)}</b><span>${E.tfLabel(T.tf)}</span><span>O <b class="${c}">${f(k.o)}</b></span><span>H <b class="${c}">${f(k.h)}</b></span><span>B <b class="${c}">${f(k.l)}</b></span><span>C <b class="${c}">${f(k.c)}</b></span>`;
@@ -1550,7 +1734,7 @@ function chooseSide(d) {
   if (T.phase !== 'look') return;
   if (T.u && T.u.dir === d) { T.u = null; T.act = null; renderOrder(); chart.draw(); return }
   if (T.u && T.u.dir) { const u = T.u, e = u.e; for (const f of ['sl', 't1', 't2']) if (u[f] > 0) u[f] = RD(2 * e - u[f]); u.dir = d; if (u.type === 'market') u.e = refPx(d); autoType(false) }
-  else { const px = refPx(d), s = sgn(d), dd = defDist(); T.u = { dir: d, type: 'market', e: px, sl: RD(px - s * dd), t1: RD(px + s * 2 * dd), t2: null } }
+  else { const px = refPx(d), s = sgn(d), dd = defDist(); T.u = { dir: d, type: 'market', e: px, sl: RD(px - s * dd), t1: RD(px + s * 2 * dd), t2: RD(px + s * 3 * dd) } }
   T.lotsMan = false; calcLots(); renderOrder(); chart.draw();
 }
 function autoType(fromDrag) {
@@ -1560,10 +1744,33 @@ function autoType(fromDrag) {
   if (Math.abs(u.e - ref) < 1e-9) { if (u.type !== 'market' && fromDrag) u.type = 'limit'; return }
   u.type = better ? 'limit' : 'stop';
 }
+/* Bornes d'une ligne avant validation : l'entrée reste entre SL et TP1, le TP1 entre l'entrée et le TP2, etc. */
+function boundsLook(k, u) {
+  const s = sgn(u.dir), tk = T.sc.tick, v = f => u[f] > 0 ? u[f] : null; let lo = -Infinity, hi = Infinity;
+  const above = x => { if (x != null) lo = Math.max(lo, x + tk) }, below = x => { if (x != null) hi = Math.min(hi, x - tk) };
+  const toward = (x, dir) => dir > 0 ? above(x) : below(x);   // dir > 0 : au-dessus de x
+  if (k === 'e') { toward(v('sl'), s); toward(v('t1'), -s) }
+  else if (k === 'sl') toward(v('e'), -s);
+  else if (k === 't1') { toward(v('e'), s); toward(v('t2'), -s) }
+  else if (k === 't2') { toward(v('t1') || v('e'), s) }
+  return [lo, hi];
+}
+const clampLook = (k, p, u) => { const [lo, hi] = boundsLook(k, u); return RD(clamp(p, lo, hi)) };
+/* Bornes pendant la position : SL et TP restent du bon côté du cours actuel. */
+function clampRun(k, p) {
+  const P = T.P, s = P.s, tk = T.sc.tick, ex = s === 1 ? bid() : bid() + P.sp, pend = P.fi < -1; let lo = -Infinity, hi = Infinity;
+  const toward = (x, dir) => { if (x == null) return; if (dir > 0) lo = Math.max(lo, x + tk); else hi = Math.min(hi, x - tk) };
+  if (k === 'sl') { toward(ex, -s); if (pend) toward(P.e, -s) }
+  else if (k === 't1') { toward(ex, s); if (pend) toward(P.e, s); if (P.t2) toward(P.t2, -s) }
+  else if (k === 't2') { toward(ex, s); toward(P.half ? P.e : P.t1, s) }
+  else if (k === 'e') { toward(P.sl, s); toward(P.t1, -s) }
+  return RD(clamp(p, lo, hi));
+}
+function stepOf(sc) { return niceStep(sc.k || sc.unit || sc.tick) }
 function setLevel(k, p) {
   const u = T.u; if (!u) return;
-  if (k === 'e') { if (u.type === 'market') { const d = p - u.e; for (const f of ['sl', 't1', 't2']) if (u[f] > 0) u[f] = RD(u[f] + d) } u.e = RP(p); autoType(true) }
-  else u[k] = RP(p);
+  if (k === 'e') { if (u.type === 'market') u.type = 'limit'; u.e = clampLook('e', RP(p), u); autoType(true) }
+  else u[k] = clampLook(k, RP(p), u);
   calcLots();
 }
 function setType(t) {
@@ -1596,14 +1803,13 @@ function renderOrder() {
   document.querySelectorAll('#otabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ot === u.type)));
   const setIn = (k, v) => { const el = $('i_' + k); if (document.activeElement !== el) el.value = v > 0 ? String(v).replace('.', ',') : '' };
   setIn('e', u.e); setIn('sl', u.sl); setIn('t1', u.t1); setIn('t2', u.t2);
-  $('i_e').readOnly = u.type === 'market'; document.querySelector('.of[data-k=e]').classList.toggle('dis', u.type === 'market');
   document.querySelectorAll('.of[data-k]').forEach(f => f.classList.toggle('act', f.dataset.k === T.act));
-  $('x_t2').hidden = !(u.t2 > 0);
+  $('x_t2').hidden = !(u.t2 > 0); $('a_t2').hidden = u.t2 > 0;
   const ref = refPx(u.dir);
-  $('d_e').textContent = u.type === 'market' ? 'Servi au prix actuel' : `${du(Math.abs(u.e - ref))} ${(u.e > ref) ? 'au-dessus' : 'en dessous'} du prix`;
+  $('d_e').textContent = u.type === 'market' ? 'Au marché : glisse ou tape un prix pour passer en limite / stop' : `${du(Math.abs(u.e - ref))} ${(u.e > ref) ? 'au-dessus' : 'en dessous'} du prix`;
   $('d_sl').textContent = risk > 0 ? `${du(risk)} · −${eur(money(risk), false)} · ${nf(money(risk) / cap * 100, 2)} %` : '';
   const tpTxt = p => { if (!(p > 0)) return ''; const d = s * (p - u.e); return `${du(d)} · ${eur(money(d))} · ${risk ? f1(d / risk) : '–'} R` };
-  $('d_t1').textContent = tpTxt(u.t1); $('d_t2').textContent = u.t2 > 0 ? tpTxt(u.t2) : `Partiel ${S.set.tp1Part} % au TP1${S.set.be ? ', puis SL au BE' : ''}`;
+  $('d_t1').textContent = tpTxt(u.t1); $('d_t2').textContent = u.t2 > 0 ? tpTxt(u.t2) + ` · ${S.set.tp1Part} % fermés au TP1` : 'Pas de TP2 : tout est fermé au TP1';
   const ri = $('i_risk'), li = $('i_lots'); if (document.activeElement !== ri) ri.value = String(T.riskPct).replace('.', ','); if (document.activeElement !== li) li.value = nf(T.lots, 2);
   $('d_risk').textContent = `${eur(cap * T.riskPct / 100, false)} sur ${eur(cap, false)}`;
   $('d_lots').textContent = T.lotsMan ? 'Taille manuelle' : risk ? `réel ${nf(money(risk) / cap * 100, 2)} %` : '';
@@ -1635,12 +1841,13 @@ function finishRun() {
   T.phase = 'done'; hideCP(); playing(false);
   const sc = T.sc, u = T.uu, P = T.P, R = P && !P.bad ? P.R : null;
   const mgc = P && !P.bad && P.fi >= -1 ? E.mgmtCompare(sc, u, T.set, T.j0, P.mg) : null;
+  T.g = E.gradeAfter(T.g, sc, u, T.set, P, T.j0);
   const I = sc.ideal && sc.ideal.dir !== 'none' ? { dir: sc.ideal.dir, zone: sc.ideal.zone, sl: sc.ideal.sl, tp1: sc.ideal.tp1, tp2: sc.ideal.tp2, conf: sc.ideal.conf } : null;
   const e = {
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts: Date.now(), v: E.GEN_VER, src: sc.real ? 'real' : 'gen', type: sc.type, name: sc.name, seed: sc.seed ?? null, gp: sc.gp,
     ds: sc.ds || null, dsName: sc.dsName || null, di: sc.di ?? null, K: T.jStart, j0: T.j0, tf: T.tf, u, lots: u.dir !== 'none' ? T.lotsUsed : 0, riskEUR: u.dir !== 'none' ? T.riskEUR : 0,
     items: T.g.it, pts: T.g.pts, max: T.g.max, R, eur: R != null ? R * T.riskEUR : 0, out: P ? (P.bad ? 'bad' : P.out) : 'none', txt: P ? P.txt : '', mg: P ? P.mg : [], mgc,
-    ctx: sc.ctx, outT: sc.outT || '', ideal: I, cfg: { tp1Part: S.set.tp1Part, be: S.set.be, spread: T.set.spread }, inst: sc.inst, sym: sc.sym, note: ''
+    ctx: sc.ctx, outT: sc.outT || '', story: E.setupStory(sc, u, P, T.set), tp2T: E.tp2Story(sc, u, P, T.j0), ideal: I, cfg: { tp1Part: S.set.tp1Part, be: S.set.be, spread: T.set.spread }, inst: sc.inst, sym: sc.sym, note: ''
   };
   S.jr.push(e); saveJr(); T.entry = e; renderAll();
 }
@@ -1671,7 +1878,7 @@ function renderPos() {
   const cls = R > 0.05 ? 'up' : R < -0.05 ? 'dn' : '';
   el.innerHTML = `<div class="ph"><span class="tag ${u.dir}">${s === 1 ? 'Long' : 'Short'}</span><b class="num">${nf(T.lotsUsed, 2)} lot</b><span class="mu">${u.type === 'market' ? 'Marché' : u.type === 'limit' ? 'Limite' : u.type === 'stop' ? 'Stop' : 'Ordre'}</span><span class="pnl ${cls}">${P.fi < -1 && !P.done ? '—' : eur(R * T.riskEUR)}</span></div>
     <div class="pgrid"><div>Entrée<b>${E.fmt(P.e || u.e)}</b></div><div>Stop${!P.bad && Math.abs(P.stop - P.e) < 1e-9 ? ' (BE)' : ''}<b>${E.fmt(P.stop || u.sl)}</b></div><div>${P.t2 ? 'TP1' : 'TP'}<b>${E.fmt(u.t1)}</b></div><div>TP2<b>${P.t2 ? E.fmt(P.t2) : '—'}</b></div><div>État<b>${st}</b></div><div>Résultat<b class="${cls}">${P.fi < -1 && !P.done ? '—' : fR(R)}</b></div><div>Max atteint<b>${P.fi < -1 ? '—' : fR(P.mfe || 0)}</b></div><div>Risque<b>${eur(T.riskEUR, false)}</b></div></div>
-    ${T.phase === 'run' ? `<div class="pbtns"><button id="pBE" ${open && Math.abs(P.stop - P.e) > 1e-9 ? '' : 'disabled'}>SL → BE</button><button id="pClose">${P.fi < -1 ? 'Annuler' : 'Clôturer'}</button><button id="pFF"><svg class="i" viewBox="0 0 24 24"><path d="M4 6l7 6-7 6zM12 6l7 6-7 6z"/></svg>Avance rapide</button></div>` : ''}`;
+    ${T.phase === 'run' ? `<div class="pbtns"><button id="pBE" ${open && Math.abs(P.stop - P.e) > 1e-9 ? '' : 'disabled'}>SL → BE</button><button id="pClose">${P.fi < -1 ? 'Annuler' : 'Clôturer'}</button><button id="pFF"><svg class="i" viewBox="0 0 24 24"><path d="M4 6l7 6-7 6zM12 6l7 6-7 6z"/></svg>Avance rapide</button></div><p class="hintc" style="margin-top:8px">Glisse les étiquettes SL / TP sur le graphique pour gérer la position${P.fi < -1 ? ' (et l\'entrée tant que l\'ordre attend)' : ''}.</p>` : ''}`;
 }
 function renderLive() { if (T.phase !== 'look' && T.P && !T.P.done) renderPos() }
 function resultHTML(x, opt = {}) {
@@ -1679,7 +1886,7 @@ function resultHTML(x, opt = {}) {
   const out = x.out === 'none' ? 'pas de position' : x.out === 'bad' ? 'position invalide' : !done ? 'en cours…' : fR(R);
   let h = `<h2>${esc(x.name)}</h2><div class="pills"><span class="pill">Règles <b>${String(Math.round(x.pts * 10) / 10).replace('.', ',')}/${x.max}</b></span><span class="pill">Résultat <b class="${done ? rc : ''}">${out}</b></span>${x.out !== 'none' && done && R != null ? `<span class="pill"><b class="${rc}">${eur(x.eur)}</b></span>` : ''}</div>`;
   h += x.items.map(it => `<div class="it"><span class="ic ${it.st}">${it.st === 'ok' ? '✓' : it.st === 'wa' ? '!' : '✗'}</span><div><b>${esc(it.ti)}</b> · ${esc(it.tx)}</div></div>`).join('');
-  if (done) { const t = ((R != null ? (x.txt || '') + ' ' : '') + (x.outT || '')).trim(); if (t) h += `<div class="it"><span class="ic">→</span><div><b>Ce qui s'est passé</b> · ${esc(t)}</div></div>` }
+  if (done) { const t = [R != null && x.txt ? 'Ton trade : ' + x.txt : '', x.tp2T || '', x.outT || '', x.story || ''].filter(Boolean).join(' '); if (t) h += `<div class="it"><span class="ic">→</span><div><b>Ce qui s'est passé</b> · ${esc(t)}</div></div>` }
   if (done && x.mgc) {
     const a = x.mgc.alt, mine = a.find(z => z.k === 'mine').R, rk = x.riskEUR || 0;
     h += `<div class="mg"><h3>Ta gestion</h3><p>${esc(x.mgc.tx)}</p><table>${a.map(z => `<tr class="${z.k === 'mine' ? 'me' : ''}"><td>${esc(z.t)}</td><td class="${z.R > 0.05 ? 'up' : z.R < -0.05 ? 'dn' : ''}">${fR(z.R)}</td><td>${rk ? eur(z.R * rk) : ''}</td></tr>`).join('')}</table></div>`;
@@ -1706,6 +1913,7 @@ function rulesText() {
   if (s.rRsi) p.push(`${s.rsiType === 'ursi' ? 'Ultimate RSI' : 'RSI'} ${s.rsiN} pas en excès contre toi (${s.rsiHi} / ${s.rsiLo})`);
   if (s.rSl) p.push(`SL de ${cv(s.slMin)} à ${cv(s.slMax)} au-delà du creux ou du sommet`);
   if (s.rTp1) p.push(`TP1 ${s.tp1Liq ? 'avant la liquidité et ' : ''}d'au moins ${f1(s.tp1MinR)} R`);
+  if (s.rTp2) p.push('TP2 au-delà de la liquidité');
   if (s.rRatio) p.push(`ratio final de 1:${f1(s.rrMin)} à 1:${f1(s.rrMax)}`);
   if (s.rNews) p.push('pas de position juste avant une grosse news');
   return 'Règles notées : ' + p.join(', ') + '. Gestion : ' + (s.tp1Part > 0 && s.tp1Part < 100 ? `${s.tp1Part} % fermés au TP1` : s.tp1Part >= 100 ? 'tout fermé au TP1' : 'pas de partiel') + (s.be ? ', SL au BE après TP1' : '') + `. Marché : ${sc.sym || ''}${sc.inst && sc.inst !== 'OTHER' ? ' (' + E.instOf(sc.inst).n + ')' : ''}, spread ${T.set ? du(T.set.spread, sc) : '–'}.`;
@@ -1762,11 +1970,20 @@ $('bBuy').addEventListener('click', () => chooseSide('long'));
 $('otabs').addEventListener('click', e => { const b = e.target.closest('[data-ot]'); if (b) setType(b.dataset.ot) });
 for (const k of ['e', 'sl', 't1', 't2']) {
   const el = $('i_' + k);
-  el.addEventListener('input', () => { if (!T.u) return; const v = parseNum(el.value); if (k === 'e') { if (v > 0) { T.u.e = RD(v); autoType(true) } } else T.u[k] = v > 0 ? RD(v) : null; calcLots(); renderOrder(); chart.draw() });
+  el.addEventListener('input', () => { if (!T.u) return; const v = parseNum(el.value); if (k === 'e') { if (v > 0) { if (T.u.type === 'market') T.u.type = 'limit'; T.u.e = RD(v); autoType(true) } } else T.u[k] = v > 0 ? RD(v) : null; calcLots(); renderOrder(); chart.draw() });
   el.addEventListener('focus', () => { T.act = k; document.querySelectorAll('.of[data-k]').forEach(f => f.classList.toggle('act', f.dataset.k === k)); chart.draw() });
   el.closest('.of').querySelector('span').addEventListener('click', ev => { ev.preventDefault(); if (k === 'e' && T.u && T.u.type === 'market') setType('limit'); T.act = T.act === k ? null : k; renderOrder(); chart.draw(); if (T.act) toast('Touche le graphique pour placer ' + (k === 'e' ? "l'entrée" : k === 'sl' ? 'le SL' : k === 't1' ? 'le TP1' : 'le TP2')) });
 }
 $('x_t2').addEventListener('click', e => { e.preventDefault(); if (T.u) { T.u.t2 = null; renderOrder(); chart.draw() } });
+$('a_t2').addEventListener('click', e => { e.preventDefault(); const u = T.u; if (!u) return; const s = sgn(u.dir), r = Math.abs(u.e - u.sl) || defDist(); u.t2 = RD((u.t1 > 0 ? u.t1 : u.e) + s * r); renderOrder(); chart.draw() });
+$('ord').addEventListener('click', e => {
+  const b = e.target.closest('[data-stp]'); if (!b || !T.u) return; e.preventDefault();
+  const k = b.dataset.k, u = T.u, st = stepOf(T.sc) * (b.dataset.stp === '+' ? 1 : -1);
+  if (!(u[k] > 0)) return;
+  if (k === 'e' && u.type === 'market') u.type = 'limit';
+  u[k] = clampLook(k, RD(u[k] + st), u); if (k === 'e') autoType(true);
+  calcLots(); renderOrder(); chart.draw();
+});
 $('i_risk').addEventListener('input', e => { const v = parseNum(e.target.value); if (v > 0) { T.riskPct = clamp(v, 0.01, 100); T.lotsMan = false; calcLots(); renderOrder(); chart.draw() } });
 $('i_lots').addEventListener('input', e => { const v = parseNum(e.target.value); if (v > 0) { T.lots = Math.max(0.01, Math.round(v * 100) / 100); T.lotsMan = true; renderOrder(); chart.draw() } });
 $('bPlace').addEventListener('click', place);
@@ -1892,7 +2109,7 @@ function renderStats() {
   h += '<div class="sec"><h2>Par setup</h2><div class="card scroll"><table class="tbl"><thead><tr><th>Setup</th><th>Exos</th><th>Règles</th><th>Gain</th><th>R</th><th>€</th></tr></thead><tbody>' + ts.map(([t, b]) => `<tr><td>${esc(E.TNAME[t] || t)}</td><td>${b.n}</td><td>${pct(b.rules / b.n)}</td><td>${b.f ? pct(b.w / b.f) : '–'}</td><td class="${cls(b.R)}">${fR(b.R)}</td><td class="${cls(b.eur)}">${eur(b.eur)}</td></tr>`).join('') + '</tbody></table></div></div>';
   const is = Object.entries(st.byI).sort((a, b) => b[1].n - a[1].n);
   if (is.length > 1) h += '<div class="sec"><h2>Par marché</h2><div class="card scroll"><table class="tbl"><thead><tr><th>Marché</th><th>Exos</th><th>Règles</th><th>Gain</th><th>R</th><th>€</th></tr></thead><tbody>' + is.map(([t, b]) => `<tr><td>${esc(t === 'OTHER' ? 'Autre' : t)}</td><td>${b.n}</td><td>${pct(b.rules / b.n)}</td><td>${b.f ? pct(b.w / b.f) : '–'}</td><td class="${cls(b.R)}">${fR(b.R)}</td><td class="${cls(b.eur)}">${eur(b.eur)}</td></tr>`).join('') + '</tbody></table></div></div>';
-  h += `<div class="sec"><h2>Gestion</h2><div class="card" style="padding:12px 14px">${st.mgN ? `${st.mgN} trade${st.mgN > 1 ? 's' : ''} géré${st.mgN > 1 ? 's' : ''} à la main (BE, clôture) : <b class="${cls(st.mgD)}">${fR(st.mgD)}</b> au total par rapport à laisser faire.` : 'Aucun trade géré à la main pour l\'instant (BE ou clôture pendant le replay).'}</div></div>`;
+  h += `<div class="sec"><h2>Gestion</h2><div class="card" style="padding:12px 14px">${st.mgN ? `${st.mgN} trade${st.mgN > 1 ? 's' : ''} géré${st.mgN > 1 ? 's' : ''} à la main (BE, SL / TP déplacés, clôture) : <b class="${cls(st.mgD)}">${fR(st.mgD)}</b> au total par rapport à laisser faire.` : 'Aucun trade géré à la main pour l\'instant (BE ou clôture pendant le replay).'}</div></div>`;
   el.innerHTML = h;
   drawEq($('eqc'), st.curve, st.roll);
 }
@@ -1946,6 +2163,7 @@ const SETG = [
   { t: 'RSI', tog: 'rRsi', rows: [['rsiType', 'Indicateur', [['rsi', 'RSI'], ['ursi', 'Ultimate RSI']]], ['rsiN', 'Période', '', 1], ['rsiHi', 'Surachat', '', 1], ['rsiLo', 'Survente', '', 1]] },
   { t: 'Stop loss', tog: 'rSl', rows: [['slMin', 'Minimum au-delà du creux / sommet', 'pts or', 0.5], ['slMax', 'Maximum au-delà', 'pts or', 0.5]] },
   { t: 'TP1', tog: 'rTp1', rows: [['tp1MinR', 'Minimum', 'R', 0.1], ['tp1Liq', 'Avant la liquidité', 'b'], ['liqTol', 'Marge tolérée sur la liquidité', 'pts or', 0.5]] },
+  { t: 'TP2', tog: 'rTp2', sub: 'Au-delà de la liquidité (marge : celle du TP1)', rows: [] },
   { t: 'Ratio final', tog: 'rRatio', rows: [['rrMin', 'Minimum', '1:', 0.1], ['rrMax', 'Maximum', '1:', 0.1]] },
   { t: 'News', tog: 'rNews', sub: 'Pas de position juste avant une grosse publication (exercices « avant une news »)', rows: [] },
   { t: 'Gestion du trade', rows: [['tp1Part', 'Part fermée au TP1 (si TP2)', '%', 5], ['be', 'SL au BE après TP1', 'b'], ['pR1', 'Pause à +1 R', 'b'], ['pTp1', 'Pause au TP1', 'b'], ['pNear', "Pause près de l'objectif", 'b']] },
@@ -2083,7 +2301,7 @@ const GS = {
       const rt = +kv['Réglages mis à jour'] || 0; if (kv['Réglages'] && rt > S.setUpd) { try { S.set = E.normSet(JSON.parse(kv['Réglages'])); S.setUpd = rt; store.set(LS.set, S.set); store.set(LS.setUpd, rt); applyTheme() } catch { } }
       store.set(LS.jr, S.jr); store.set(LS.del, S.del);
       const head = ['ID', 'Date', 'Source', 'Setup', 'Décision', 'Type', 'Entrée', 'SL', 'TP1', 'TP2', 'Lots', 'Règles', 'Règles %', 'Résultat R', 'Résultat €', 'Issue', 'Gestion', 'Note', 'Données'];
-      const out = S.jr.map(e => [e.id, new Date(e.ts).toLocaleString('fr-FR'), (e.src === 'real' ? 'Réel' : 'Généré') + ' · ' + (e.sym || 'XAUUSD'), e.name, e.u.dir === 'long' ? 'Achat' : e.u.dir === 'short' ? 'Vente' : 'Pas de trade', e.u.type ? TYPEL[e.u.type] || e.u.type : '', e.u.e || '', e.u.sl || '', e.u.t1 || '', e.u.t2 || '', e.lots || '', `${e.pts}/${e.max}`, e.max ? Math.round(e.pts / e.max * 100) : '', e.R == null ? '' : Math.round(e.R * 100) / 100, Math.round(e.eur || 0), OUTL[e.out] || e.out || '', (e.mg || []).map(m => m.a === 'be' ? 'BE' : 'Clôture').join(', '), e.note || '', JSON.stringify(e)]);
+      const out = S.jr.map(e => [e.id, new Date(e.ts).toLocaleString('fr-FR'), (e.src === 'real' ? 'Réel' : 'Généré') + ' · ' + (e.sym || 'XAUUSD'), e.name, e.u.dir === 'long' ? 'Achat' : e.u.dir === 'short' ? 'Vente' : 'Pas de trade', e.u.type ? TYPEL[e.u.type] || e.u.type : '', e.u.e || '', e.u.sl || '', e.u.t1 || '', e.u.t2 || '', e.lots || '', `${e.pts}/${e.max}`, e.max ? Math.round(e.pts / e.max * 100) : '', e.R == null ? '' : Math.round(e.R * 100) / 100, Math.round(e.eur || 0), OUTL[e.out] || e.out || '', (e.mg || []).map(m => ({ be: 'BE', close: 'Clôture', sl: 'SL déplacé', t1: 'TP1 déplacé', t2: 'TP2 déplacé', e: 'Entrée déplacée' })[m.a] || m.a).join(', '), e.note || '', JSON.stringify(e)]);
       await this.api('POST', `/${id}/values:batchUpdate`, { valueInputOption: 'RAW', data: [{ range: "'Journal'!A1", values: [head, ...out] }, { range: "'Réglages'!A1", values: [['Clé', 'Valeur'], ['Réglages', JSON.stringify(S.set)], ['Réglages mis à jour', S.setUpd], ['Supprimés', JSON.stringify(S.del)], ['Synchronisé le', new Date().toLocaleString('fr-FR')]] }] });
       await this.api('POST', `/${id}/values:batchClear`, { ranges: [`'Journal'!A${out.length + 2}:S`] });
       this.pend = false; this.err = false; this.say(`Synchronisé : ${S.jr.length} exercice${S.jr.length > 1 ? 's' : ''}.`);
@@ -2093,6 +2311,11 @@ const GS = {
   }
 };
 $('bSync').addEventListener('click', () => GS.connect(() => GS.sync()));
+
+/* ================= Zoom : seul le graphique zoome, jamais la page ================= */
+for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 && !(e.target.closest && e.target.closest('canvas'))) e.preventDefault() }, { passive: false });
+window.addEventListener('wheel', e => { if (e.ctrlKey && !(e.target.closest && e.target.closest('canvas'))) e.preventDefault() }, { passive: false });
 
 /* ================= Démarrage ================= */
 applyTheme(); $('ver').textContent = 'Version ' + VERSION; GS.init();

@@ -7,11 +7,13 @@ Marchés : or (XAUUSD), forex (EURUSD, GBPUSD, USDJPY), indices (NAS100, US30, G
 ## Ce qu'elle fait
 
 - **Choix du marché** en touchant le symbole en haut à gauche (ou au hasard selon Réglages › Marchés).
-- **Graphique façon TradingView** (sombre ou clair), unités 1m / 5m / 15m, zoom, déplacement, indicateurs à afficher ou masquer.
+- **Graphique façon TradingView** (sombre ou clair), unités 1m / 5m / 15m, zoom (seul le graphique zoome, pas la page), déplacement, indicateurs à afficher ou masquer.
+- **Croix et mesure** : appui long sur le graphique pour la croix prix / temps, puis glisse pour mesurer (écart, %, pips / pts, bougies, durée, R). Sur PC : Maj + glisser.
 - **Replay bougie par bougie** : lecture, pause, +1 bougie, vitesse ×1 à ×8, arrêt au point de décision.
-- **Prise de trade comme sur TV** : Vendre / Acheter, ordre au marché, limite ou stop, outil position longue / courte sur le graphique (zone verte / rouge, poignées à glisser), SL, TP1, TP2, lots calculés sur un capital fictif et un risque en %.
+- **Prise de trade comme sur TV** : Vendre / Acheter, ordre au marché, limite ou stop, outil position longue / courte sur le graphique. Chaque ligne (Entrée, SL, TP1, TP2) a sa poignée et bouge seule, le cadre déplace tout ; prix tapés ou réglés avec − / +. Lots calculés sur un capital fictif et un risque en %.
+- **Gestion en direct** : pendant le replay, glisse le SL ou les TP (et l'entrée tant que l'ordre attend).
 - **Après validation** : la suite défile, pauses aux moments clés (+1 R touché, TP1, près de l'objectif) avec SL → BE / Clôturer / Laisser courir, avance rapide.
-- **Notation règle par règle** (ta décision, pas le résultat) et **note de ta gestion** comparée à « laisser faire », « BE dès +1 R » et « tout fermer au TP1 ».
+- **Notation règle par règle** (ta décision, pas le résultat) et **note de ta gestion** comparée à « laisser faire », « BE dès +1 R » et « tout fermer au TP1 ». La correction analyse le trade que tu as pris (même dans l'autre sens que le setup prévu), tient compte d'un SL remonté au BE, note le TP2 et dit s'il a été atteint, atteint après ta sortie ou manqué.
 - **Pas de trade** (noté) et **Passer** (sans note).
 - **Journal** (revoir le graphique, rejouer, note), **stats** par règle, par setup, courbe du résultat, gestion.
 - **Graphiques réels** : import CSV MT5, MT4 ou TradingView (M1 conseillé), marché reconnu d'après le nom du fichier. Les fichiers restent sur l'appareil.
